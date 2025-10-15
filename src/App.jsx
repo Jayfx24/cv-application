@@ -1,11 +1,13 @@
 // import reactLogo from './assets/react.svg'
 import './App.css'
+import FormSection from './components/Form'
+
 
 function App() {
 
   return (
     <>
-     
+     <FormSection />
     </>
   )
 }
