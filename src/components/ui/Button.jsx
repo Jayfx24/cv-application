@@ -1,6 +1,13 @@
-function Button({ type = "button", text, onChange, className, id }) {
+function Button({ type = "button", text, handleClick, className, id }) {
   return (
-    <button type={type} className={className} id={id} onChange={onChange}>
+    <button
+      type={type}
+      className={className}
+      id={id}
+      onClick={(e) => {
+        handleClick(e);
+      }}
+    >
       {text}
     </button>
   );
