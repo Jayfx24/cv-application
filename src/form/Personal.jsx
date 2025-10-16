@@ -5,7 +5,7 @@ function Personal({
   firstName,
   lastName,
   dob,
-  phoneNumber,
+  telephone,
   address,
   email,
   summary,
@@ -33,6 +33,7 @@ function Personal({
           id="lastName"
           onChange={onChange}
           category={category}
+          value={lastName}
         />
       </div>
       <div className="form-group">
@@ -43,6 +44,7 @@ function Personal({
           id="dob"
           onChange={onChange}
           category={category}
+          value={dob}
         />
       </div>
       <div className="form-group">
@@ -53,6 +55,7 @@ function Personal({
           id="email"
           onChange={onChange}
           category={category}
+          value={email}
         />
       </div>
       <div className="form-group">
@@ -63,6 +66,7 @@ function Personal({
           id="telephone"
           onChange={onChange}
           category={category}
+          value={telephone}
           required={false}
         />
       </div>
@@ -73,6 +77,7 @@ function Personal({
           id="address"
           onChange={onChange}
           category={category}
+          value={address}
         />
       </div>
       <div className="form-group">
@@ -81,7 +86,7 @@ function Personal({
           name="summary"
           id="summary"
           onChange={(e) => onChange(e, category)}
-          
+          value={summary}
         ></textarea>
       </div>
     </>

@@ -2,6 +2,8 @@ import { useState } from "react";
 import Button from "../components/ui/Button";
 import Input from "../components/ui/Input";
 import Personal from "./Personal";
+import Education from "./Education";
+
 
 function FormSection() {
   const formDetails = {
@@ -14,6 +16,7 @@ function FormSection() {
       address: "",
       summary: "",
     },
+    education: []
   };
 
   const [info, setInfo] = useState(formDetails);
@@ -38,6 +41,8 @@ function FormSection() {
       {step === 0 && (
         <Personal {...info.personalInfo} onChange={handleChange} />
       )}
+
+      {step === 1 && (<Education education={info.education} />)}
       <Button
         text="Next"
         className="form-btn"
