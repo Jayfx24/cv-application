@@ -30,9 +30,9 @@ function FormSection() {
     }));
   }
 
-  function handleClick(e) {
-    // e.preventDefault();
-    console.log("working");
+  
+
+  function handleClick() {
     SetStep(step + 1);
   }
 

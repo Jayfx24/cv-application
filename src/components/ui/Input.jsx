@@ -6,7 +6,7 @@ function Input({ type = "text", value, onChange, placeholder, className, id, cat
       name={id}
       id={id}
       value={value}
-      onChange={(e) => onChange(e, category)}
+      onChange={(e) => category ? onChange(e, category): onChange(e)}
       placeholder={placeholder}
       required={required}
     />

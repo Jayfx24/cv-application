@@ -2,35 +2,46 @@ import { useState } from "react";
 import Input from "../components/ui/Input";
 import Button from "../components/ui/Button";
 
+// NEED TO ADD EDIT FUNCTION 
+
 function Education({ education }) {
   const [list, setList] = useState(education);
   const [addNew, setAddNew] = useState(true);
+  const category = 'education'
   const newSchool = {
     school: "",
     degree: "",
     startDate: "",
     endDate: "",
   };
+  let content;
 
-  function handleSave(e) {
+
+   const listItems = list.map((item) => (
+    <SchoolListItem {...item} key={item.id} />
+  ));
+
+  function handleChange(e) {
     const { name, value } = e.target;
     newSchool[name] = value;
   }
 
-  function handleBtnSave() {
+  function handleAddSchool() {
+    const newItem = { id: crypto.randomUUID(), ...newSchool };
+
     list.length > 0
-      ? setList((prev) => [...prev, newSchool])
-      : setList([newSchool]);
+      ? setList((prev) => [...prev, newItem])
+      : setList([newItem]);
     setAddNew(false);
   }
-  console.log(list);
-  const listItems = list.map((item, index) => (
-    <SchoolListItem {...item} key={index} />
-  ));
-  let content;
 
+  function handleAddNewSchool(){
+    setAddNew(true)
+  }
+
+ 
   if (!addNew) {
-    content = <Button text="Add More" />;
+    content = <Button text="Add More" handleClick={handleAddNewSchool} />;
   } else {
     content = (
       <div className="education">
@@ -39,7 +50,7 @@ function Education({ education }) {
           <Input
             placeholder="University of California"
             id="school"
-            onChange={handleSave}
+            onChange={handleChange}
           />
         </div>
 
@@ -48,7 +59,7 @@ function Education({ education }) {
           <Input
             placeholder="Bsc Information"
             id="degree"
-            onChange={handleSave}
+            onChange={handleChange}
           />
         </div>
 
@@ -58,7 +69,7 @@ function Education({ education }) {
             type="Date"
             placeholder="01/09/1987"
             id="startDate"
-            onChange={handleSave}
+            onChange={handleChange}
           />
         </div>
 
@@ -68,18 +79,17 @@ function Education({ education }) {
             type="Date"
             placeholder="01/09/1991"
             id="endDate"
-            onChange={handleSave}
+            onChange={handleChange}
           />
         </div>
 
-        <Button text="Save" id="educationBtn" handleClick={handleBtnSave} />
+        <Button text="Save" id="educationBtn" handleClick={handleAddSchool} />
       </div>
     );
   }
 
   return (
     <div>
-      {console.log(listItems)}
       {list.length > 0 && <SchoolList lists={listItems} />}
       <br />
       {content}
