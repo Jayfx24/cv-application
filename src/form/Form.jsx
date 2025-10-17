@@ -1,8 +1,9 @@
 import { useState } from "react";
 import Button from "../components/ui/Button";
-import Input from "../components/ui/Input";
 import Personal from "./Personal";
 import Education from "./Education";
+import WorkExperience from "./Work";
+import Skills from "./skills";
 
 
 function FormSection() {
@@ -16,7 +17,11 @@ function FormSection() {
       address: "",
       summary: "",
     },
-    education: []
+
+    education: [],
+    work: [],
+    skills: [],
+
   };
 
   const [info, setInfo] = useState(formDetails);
@@ -30,8 +35,10 @@ function FormSection() {
     }));
   }
 
-  
-
+  function handleSave(items, category) {
+    setInfo((prev) => ({ ...prev, [category]: items }));
+  }
+  console.log(info)
   function handleClick() {
     SetStep(step + 1);
   }
@@ -42,7 +49,11 @@ function FormSection() {
         <Personal {...info.personalInfo} onChange={handleChange} />
       )}
 
-      {step === 1 && (<Education education={info.education} />)}
+      {step === 1 && <Education education={info.education} handleSave={handleSave} />}
+      {step === 2 && <WorkExperience work={info.work} handleSave={handleSave} />}
+      {step === 3 && <Skills skills={info.skills} handleSave={handleSave} />}
+      
+      
       <Button
         text="Next"
         className="form-btn"

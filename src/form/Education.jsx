@@ -2,12 +2,12 @@ import { useState } from "react";
 import Input from "../components/ui/Input";
 import Button from "../components/ui/Button";
 
-// NEED TO ADD EDIT FUNCTION 
+// NEED TO ADD EDIT FUNCTION
 
-function Education({ education }) {
+function Education({ education, handleSave }) {
   const [list, setList] = useState(education);
   const [addNew, setAddNew] = useState(true);
-  const category = 'education'
+  const category = "education";
   const newSchool = {
     school: "",
     degree: "",
@@ -16,8 +16,7 @@ function Education({ education }) {
   };
   let content;
 
-
-   const listItems = list.map((item) => (
+  const listItems = list.map((item) => (
     <SchoolListItem {...item} key={item.id} />
   ));
 
@@ -29,17 +28,18 @@ function Education({ education }) {
   function handleAddSchool() {
     const newItem = { id: crypto.randomUUID(), ...newSchool };
 
-    list.length > 0
-      ? setList((prev) => [...prev, newItem])
-      : setList([newItem]);
+    const updatedList = [...list, newItem];
+    setList(updatedList)
+    handleSave(updatedList, category);
+
     setAddNew(false);
+    // handleSave(list, category);
   }
 
-  function handleAddNewSchool(){
-    setAddNew(true)
+  function handleAddNewSchool() {
+    setAddNew(true);
   }
 
- 
   if (!addNew) {
     content = <Button text="Add More" handleClick={handleAddNewSchool} />;
   } else {
