@@ -2,39 +2,61 @@ import Input from "../components/ui/Input";
 import Button from "../components/ui/Button";
 import { useState } from "react";
 
-function WorkExperience({work, handleSave}) {
-  const [workList, setWorkList] = useState(work);
-  const [addNew, setAddNew] = useState(true);
-  const category = "work"
+function WorkExperience({ work, handleSave }) {
   const obj = {
     company: "",
     position: "",
     startDate: "",
     endDate: "",
+    id: "",
   };
+  const [workList, setWorkList] = useState(work);
+  const [currentWork, setCurrentWork] = useState(obj);
+  const [status, setStatus] = useState({ show: true, update: false });
+  const category = "work";
 
   let content;
 
   function handleChange(e) {
+    // PUT IN PARENT AND PASS THE STATE AS AN ARG
     const { name, value } = e.target;
-    obj[name] = value;
+    const updated = { ...currentWork, [name]: value };
+    setCurrentWork(updated);
+
   }
 
-  function handleAddWork() {
-    const newItem = { id: crypto.randomUUID(), ...obj };
+  function handleNewWork() {
+    const newItem = {...currentWork,  id: crypto.randomUUID() };
 
     const updatedList = [...workList, newItem];
     setWorkList(updatedList);
     handleSave(updatedList, category);
-    setAddNew(false);
+    setStatus((prev) => ({ ...prev, show: false }));
   }
 
-  function handleAddNewWorkplace() {
-    setAddNew(true);
+  function handleAddWork() {
+    setStatus((prev) => ({ ...prev, show: true }));
+    setCurrentWork(obj);
   }
 
-  if (!addNew) {
-    content = <Button text="Add More" handleClick={handleAddNewWorkplace} />;
+  function handleEdit(item) {
+    setCurrentWork(item);
+    setStatus({ show: true, update: true });
+  }
+
+  function handleUpdate() {
+    const filtered = workList.map((item) => item.id === currentWork.id ? currentWork : item);
+    setWorkList(filtered);
+    handleSave(filtered, category);
+    setStatus({ show: false, update: false });
+  }
+
+  const listItems = workList.map((item) => (
+    <WorkListItem {...item} key={item.id} onClick={() => handleEdit(item)} />
+  ));
+
+  if (!status.show) {
+    content = <Button text="Add More" handleClick={handleAddWork} />;
   } else {
     content = (
       <div className="work-experience">
@@ -43,7 +65,8 @@ function WorkExperience({work, handleSave}) {
           <Input
             placeholder="Amazon"
             id="company"
-              onChange={handleChange}
+            onChange={handleChange}
+            value={currentWork.company}
           />
         </div>
 
@@ -52,7 +75,8 @@ function WorkExperience({work, handleSave}) {
           <Input
             placeholder="Chief Information Officer"
             id="position"
-              onChange={handleChange}
+            onChange={handleChange}
+            value={currentWork.position}
           />
         </div>
 
@@ -62,7 +86,8 @@ function WorkExperience({work, handleSave}) {
             type="Date"
             placeholder="01/09/1987"
             id="startDate"
-              onChange={handleChange}
+            onChange={handleChange}
+            value={currentWork.startDate}
           />
 
           <div className="form-group">
@@ -72,17 +97,22 @@ function WorkExperience({work, handleSave}) {
               placeholder="01/09/1991"
               id="endDate"
               onChange={handleChange}
+              value={currentWork.endDate}
             />
           </div>
         </div>
-        <Button text="Save" id="workBtn" handleClick={handleAddWork} />
+        <Button
+          text={status.update ? "Update" : "Save"}
+          id="workBtn"
+          handleClick={status.update ? handleUpdate : handleNewWork}
+        />
       </div>
     );
   }
 
   return (
     <div>
-      {workList.length > 0 && <WorkLists lists={workList} />}
+      {workList.length > 0 && <WorkLists lists={listItems} />}
       <br />
       {content}
     </div>
@@ -90,16 +120,12 @@ function WorkExperience({work, handleSave}) {
 }
 
 function WorkLists({ lists }) {
-  const listItems = lists.map((item) => (
-    <WorkListItem {...item} key={item.id} />
-  ));
-
-  return <ul>{listItems}</ul>;
+  return <ul>{lists}</ul>;
 }
 
-function WorkListItem({ company, position, startDate, endDate }) {
+function WorkListItem({ company, position, startDate, endDate, onClick }) {
   return (
-    <li>
+    <li onClick={onClick}>
       {company}, {position}
     </li>
   );

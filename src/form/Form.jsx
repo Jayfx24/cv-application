@@ -38,7 +38,7 @@ function FormSection() {
   function handleSave(items, category) {
     setInfo((prev) => ({ ...prev, [category]: items }));
   }
-  console.log(info)
+  // console.log(info)
   function handleClick() {
     SetStep(step + 1);
   }
