@@ -1,16 +1,15 @@
 // import reactLogo from './assets/react.svg'
 import "./App.css";
-import FormSection from "./form/Form";
+import FormSection from "./FormSection";
 
 function App() {
   return (
-    <>
+    <div className="wrapper">
       <FormSection />
-    </>
+      <div className="display"></div>
+    </div>
   );
 }
 
 export default App;
 
-// git commit -m "feat(personal-details): add personal details component" \
-//              -m "Created new PersonalDetails component with initial form fields and layout."

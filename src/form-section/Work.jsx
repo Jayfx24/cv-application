@@ -12,7 +12,10 @@ function WorkExperience({ work, handleSave }) {
   };
   const [workList, setWorkList] = useState(work);
   const [currentWork, setCurrentWork] = useState(obj);
-  const [status, setStatus] = useState({ show: true, update: false });
+  const [status, setStatus] = useState({
+    show: workList.length === 0 ? true : false,
+    update: false,
+  });
   const category = "work";
 
   let content;
@@ -22,11 +25,10 @@ function WorkExperience({ work, handleSave }) {
     const { name, value } = e.target;
     const updated = { ...currentWork, [name]: value };
     setCurrentWork(updated);
-
   }
 
   function handleNewWork() {
-    const newItem = {...currentWork,  id: crypto.randomUUID() };
+    const newItem = { ...currentWork, id: crypto.randomUUID() };
 
     const updatedList = [...workList, newItem];
     setWorkList(updatedList);
@@ -45,7 +47,9 @@ function WorkExperience({ work, handleSave }) {
   }
 
   function handleUpdate() {
-    const filtered = workList.map((item) => item.id === currentWork.id ? currentWork : item);
+    const filtered = workList.map((item) =>
+      item.id === currentWork.id ? currentWork : item
+    );
     setWorkList(filtered);
     handleSave(filtered, category);
     setStatus({ show: false, update: false });
