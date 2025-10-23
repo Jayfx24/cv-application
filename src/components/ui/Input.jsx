@@ -1,4 +1,13 @@
-function Input({ type = "text", value, onChange, placeholder, className, id, name ,category ,required = true }) {
+function Input({
+  type = "text",
+  value,
+  onChange,
+  placeholder,
+  className,
+  id,
+  name,
+  required = true,
+}) {
   return (
     <input
       type={type}
@@ -6,7 +15,7 @@ function Input({ type = "text", value, onChange, placeholder, className, id, nam
       name={name ? name : id}
       id={id}
       value={value}
-      onChange={(e) => category ? onChange(e, category): onChange(e)}
+      onChange={(e) => onChange(e)}
       placeholder={placeholder}
       required={required}
     />

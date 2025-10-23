@@ -1,6 +1,8 @@
 import Input from "../components/ui/Input";
 import Button from "../components/ui/Button";
 import { useState } from "react";
+import { ListItem, ItemList } from "../components/ListItems";
+import { SaveUpdateButton } from "../components/ui/Button";
 
 function WorkExperience({ work, handleSave }) {
   const obj = {
@@ -21,7 +23,6 @@ function WorkExperience({ work, handleSave }) {
   let content;
 
   function handleChange(e) {
-    // PUT IN PARENT AND PASS THE STATE AS AN ARG
     const { name, value } = e.target;
     const updated = { ...currentWork, [name]: value };
     setCurrentWork(updated);
@@ -47,16 +48,20 @@ function WorkExperience({ work, handleSave }) {
   }
 
   function handleUpdate() {
-    const filtered = workList.map((item) =>
+    const updated = workList.map((item) =>
       item.id === currentWork.id ? currentWork : item
     );
-    setWorkList(filtered);
-    handleSave(filtered, category);
+    setWorkList(updated);
+    handleSave(updated, category);
     setStatus({ show: false, update: false });
   }
 
   const listItems = workList.map((item) => (
-    <WorkListItem {...item} key={item.id} onClick={() => handleEdit(item)} />
+    <ListItem
+      children={item.company}
+      key={item.id}
+      onClick={() => handleEdit(item)}
+    />
   ));
 
   if (!status.show) {
@@ -105,10 +110,16 @@ function WorkExperience({ work, handleSave }) {
             />
           </div>
         </div>
-        <Button
+        {/* <Button
           text={status.update ? "Update" : "Save"}
           id="workBtn"
           handleClick={status.update ? handleUpdate : handleNewWork}
+        /> */}
+        <SaveUpdateButton
+          isUpdate={status.update}
+          onUpdate={handleUpdate}
+          onSave={handleNewWork}
+          id="workBtn"
         />
       </div>
     );
@@ -116,7 +127,7 @@ function WorkExperience({ work, handleSave }) {
 
   return (
     <div>
-      {workList.length > 0 && <WorkLists lists={listItems} />}
+      {workList.length > 0 && <ItemList lists={listItems} />}
       <br />
       {content}
     </div>

@@ -1,12 +1,10 @@
 import { useState } from "react";
 import Input from "../components/ui/Input";
 import Button from "../components/ui/Button";
-
-// NEED TO ADD EDIT FUNCTION
+import { ListItem, ItemList } from "../components/ListItems";
+import { SaveUpdateButton } from "../components/ui/Button";
 
 function Education({ education, handleSave }) {
-  const [list, setList] = useState(education);
-  const [addNew, setAddNew] = useState(true);
   const category = "education";
   const newSchool = {
     school: "",
@@ -14,34 +12,59 @@ function Education({ education, handleSave }) {
     startDate: "",
     endDate: "",
   };
+
+  const [eduList, setEduList] = useState(education);
+  const [currentEducation, setCurrentEducation] = useState(newSchool);
+  const [status, setStatus] = useState({
+    show: eduList.length === 0 ? true : false,
+    update: false,
+  });
+
   let content;
 
-  const listItems = list.map((item) => (
-    <SchoolListItem {...item} key={item.id} />
+  const listItems = eduList.map((item) => (
+    <ListItem
+      children={item.school}
+      key={item.id}
+      onClick={() => handleEdit(item)}
+    />
   ));
 
   function handleChange(e) {
     const { name, value } = e.target;
-    newSchool[name] = value;
+    const updated = { ...currentEducation, [name]: value };
+    setCurrentEducation(updated);
+  }
+
+  function handleNewSchool() {
+    const newItem = { id: crypto.randomUUID(), ...currentEducation };
+    const updatedList = [...eduList, newItem];
+    setEduList(updatedList);
+    handleSave(updatedList, category);
+    setStatus((prev) => ({ ...prev, show: false }));
   }
 
   function handleAddSchool() {
-    const newItem = { id: crypto.randomUUID(), ...newSchool };
-
-    const updatedList = [...list, newItem];
-    setList(updatedList)
-    handleSave(updatedList, category);
-
-    setAddNew(false);
-    // handleSave(list, category);
+    setStatus((prev) => ({ ...prev, show: true }));
+    setCurrentEducation(newSchool);
   }
 
-  function handleAddNewSchool() {
-    setAddNew(true);
+  function handleEdit(item) {
+    setCurrentEducation(item);
+    setStatus({ show: true, update: true });
   }
 
-  if (!addNew) {
-    content = <Button text="Add More" handleClick={handleAddNewSchool} />;
+  function handleUpdate() {
+    const updated = eduList.map((item) =>
+      item.id === currentEducation.id ? currentEducation : item
+    );
+    setEduList(updated);
+    handleSave(updated, category);
+    setStatus({ show: false, update: false });
+  }
+
+  if (!status.show) {
+    content = <Button text="Add More" handleClick={handleAddSchool} />;
   } else {
     content = (
       <div className="education">
@@ -51,6 +74,7 @@ function Education({ education, handleSave }) {
             placeholder="University of California"
             id="school"
             onChange={handleChange}
+            value={currentEducation.school}
           />
         </div>
 
@@ -60,6 +84,7 @@ function Education({ education, handleSave }) {
             placeholder="Bsc Information"
             id="degree"
             onChange={handleChange}
+            value={currentEducation.degree}
           />
         </div>
 
@@ -70,6 +95,7 @@ function Education({ education, handleSave }) {
             placeholder="01/09/1987"
             id="startDate"
             onChange={handleChange}
+            value={currentEducation.startDate}
           />
         </div>
 
@@ -80,17 +106,24 @@ function Education({ education, handleSave }) {
             placeholder="01/09/1991"
             id="endDate"
             onChange={handleChange}
+            value={currentEducation.endDate}
           />
         </div>
 
-        <Button text="Save" id="educationBtn" handleClick={handleAddSchool} />
+        {/* <Button text="Save" id="educationBtn" handleClick={handleAddSchool} /> */}
+        <SaveUpdateButton
+          isUpdate={status.update}
+          onUpdate={handleUpdate}
+          onSave={handleNewSchool}
+          id="educationBtn"
+        />
       </div>
     );
   }
 
   return (
     <div>
-      {list.length > 0 && <SchoolList lists={listItems} />}
+      {eduList.length > 0 && <ItemList lists={listItems} />}
       <br />
       {content}
     </div>

@@ -71,7 +71,7 @@ button:focus-visible {
 }
 
 
-ul{
+ul {
   list-style: none;
 }
 
@@ -128,9 +128,10 @@ ul{
 
 }
 
-.form{
+.form {
   min-height: 500px;
 }
+
 /*  */
 .form-group {
   display: grid;
@@ -144,9 +145,8 @@ ul{
 
 }
 
-.nav-icon{
+.nav-icon {}
 
-}
 /*  */
 .icon {
   width: 32px;

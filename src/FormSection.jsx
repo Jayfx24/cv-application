@@ -14,7 +14,6 @@ const icons = [
 
 function FormSection() {
   const [step, SetStep] = useState(0);
-
   const handleNext = () => SetStep(step + 1);
   const handlePrev = () => SetStep(step - 1);
 
@@ -46,25 +45,6 @@ function FormSection() {
   );
 }
 
-// const formData = {
-//   personalInfo: {
-//     id: 0,
-//     data: {
-//       firstName: "",
-//       lastName: "",
-//       dob: "",
-//       telephone: "",
-//       email: "",
-//       address: "",
-//       summary: "",
-//     },
-//   },
-
-//   education: { id: 1, data: [] },
-//   work: { id: 2, data: [] },
-//   skills: { id: 3, data: [] },
-// };
 
 
-// MOVE PERSONAL STATE AND CREATE STATE FOR EACH SECTION
 export default FormSection;

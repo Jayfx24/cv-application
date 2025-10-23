@@ -3,7 +3,7 @@ import Button from "../components/ui/Button";
 import Personal from "./Personal";
 import Education from "./Education";
 import WorkExperience from "./Work";
-import Skills from "./skills";
+import Skills from "./Skills";
 
 function Form({ handleNext, handlePrev, step }) {
   const formData = {
@@ -24,6 +24,13 @@ function Form({ handleNext, handlePrev, step }) {
     setInfo((prev) => ({ ...prev, [category]: items }));
   }
 
+   function handleChange(e,obj,setObj) {
+    const { name, value } = e.target;
+    const updated = { ...obj, [name]: value };
+    setObj(updated);
+  }
+  console.log(info)
+
   return (
     <form className="form">
       <div className="category">
@@ -37,7 +44,7 @@ function Form({ handleNext, handlePrev, step }) {
         <Education education={info.education} handleSave={handleSave} />
       )}
       {step === 2 && (
-        <WorkExperience work={info.work} handleSave={handleSave} />
+        <WorkExperience work={info.work} handleSave={handleSave} handleChange={handleChange} />
       )}
       {step === 3 && <Skills skills={info.skills} handleSave={handleSave} />}
 
