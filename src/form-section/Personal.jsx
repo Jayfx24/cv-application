@@ -1,17 +1,28 @@
+import { useState } from "react";
 import Input from "../components/ui/Input";
-import Button from "../components/ui/Button";
 
-function Personal({
-  firstName,
-  lastName,
-  dob,
-  telephone,
-  address,
-  email,
-  summary,
-  onChange,
-}) {
+function Personal({ personal, handleSave }) {
+  const defaultProfile = {
+    firstName: "",
+    lastName: "",
+    dob: "",
+    telephone: "",
+    email: "",
+    address: "",
+    summary: "",
+  };
+
+  const [profile, setProfile] = useState(
+    Object.keys(personal).length > 0 ? personal : defaultProfile
+  );
   const category = "personalInfo";
+
+  function onChange(e) {
+    const { name, value } = e.target;
+    const newData = { ...profile, [name]: value };
+    setProfile(newData);
+    handleSave(newData, category);
+  }
 
   return (
     <>
@@ -22,8 +33,7 @@ function Personal({
           placeholder="John"
           id="firstName"
           onChange={onChange}
-          category={category}
-          value={firstName}
+          value={profile.firstName}
         />
       </div>
       <div className="form-group">
@@ -32,8 +42,7 @@ function Personal({
           placeholder="Doe"
           id="lastName"
           onChange={onChange}
-          category={category}
-          value={lastName}
+          value={profile.lastName}
         />
       </div>
       <div className="form-group">
@@ -43,8 +52,7 @@ function Personal({
           placeholder="01/06/1980"
           id="dob"
           onChange={onChange}
-          category={category}
-          value={dob}
+          value={profile.dob}
         />
       </div>
       <div className="form-group">
@@ -54,8 +62,7 @@ function Personal({
           placeholder="johndoe@top.edu"
           id="email"
           onChange={onChange}
-          category={category}
-          value={email}
+          value={profile.email}
         />
       </div>
       <div className="form-group">
@@ -65,8 +72,7 @@ function Personal({
           placeholder="01 66734710"
           id="telephone"
           onChange={onChange}
-          category={category}
-          value={telephone}
+          value={profile.telephone}
           required={false}
         />
       </div>
@@ -76,8 +82,7 @@ function Personal({
           placeholder="Odin city,Odin"
           id="address"
           onChange={onChange}
-          category={category}
-          value={address}
+          value={profile.address}
         />
       </div>
       <div className="form-group">
@@ -86,7 +91,7 @@ function Personal({
           name="summary"
           id="summary"
           onChange={(e) => onChange(e, category)}
-          value={summary}
+          value={profile.summary}
         ></textarea>
       </div>
     </>

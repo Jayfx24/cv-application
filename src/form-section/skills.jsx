@@ -39,7 +39,7 @@ const category = "skills"
   } else {
     content = (
       <div className="skills">
-        <h2>Technical Skill</h2>
+        {/* <h2>Technical Skill</h2> */}
 
         <div className="form-group">
           <label htmlFor="technicalSkills"> Technical Skill </label>

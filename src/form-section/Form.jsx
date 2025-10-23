@@ -6,45 +6,31 @@ import WorkExperience from "./Work";
 import Skills from "./skills";
 
 function Form({ handleNext, handlePrev, step }) {
-  const formDetails = {
-    personalInfo: {
-      firstName: "",
-      lastName: "",
-      dob: "",
-      telephone: "",
-      email: "",
-      address: "",
-      summary: "",
-    },
-
+  const formData = {
+    personalInfo: {},
     education: [],
     work: [],
     skills: [],
   };
 
-  const [info, setInfo] = useState(formDetails);
+  const [info, setInfo] = useState(formData);
+  const categories = ["Personal", "Education", "Work", "Skills"];
+  const currentCategory = categories[step];
   const isNext = step < 3;
   const isPrev = step >= 1;
 
-  function handleChange(e, category) {
-    const { name, value } = e.target;
-    setInfo((prev) => ({
-      ...prev,
-      [category]: { ...prev[category], [name]: value },
-    }));
-  }
-
   function handleSave(items, category) {
+    if (!(category in info)) return;
     setInfo((prev) => ({ ...prev, [category]: items }));
   }
 
   return (
-    <form>
+    <form className="form">
       <div className="category">
-        <h2>Personal</h2>
+        <h2>{currentCategory}</h2>
       </div>
       {step === 0 && (
-        <Personal {...info.personalInfo} onChange={handleChange} />
+        <Personal personal={info.personalInfo} handleSave={handleSave} />
       )}
 
       {step === 1 && (
