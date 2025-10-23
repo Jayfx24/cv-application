@@ -1,21 +1,7 @@
-function ListItems({items}) {
-    console.log(items)
-  return (
-    <ul>
-      {items.map((item) => (
-        <ListItem text={school} id={item.id} /> 
-      ))}
-    </ul>
-  );
+export function ItemList({ lists }) {
+  return <ul>{lists}</ul>;
 }
 
-function ListItem({ id, className, text }) {
-  return (
-    <li className={className} id={id}>
-      {text}
-    </li>
-  );
+export function ListItem({ children, onClick }) {
+  return <li onClick={onClick}>{children}</li>;
 }
-
-
-export default ListItems
