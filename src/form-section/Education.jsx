@@ -122,7 +122,7 @@ function Education({ education, handleSave }) {
   }
 
   return (
-    <div className="education" >
+    <div className="form--section education" >
       {eduList.length > 0 && <ItemList lists={listItems} />}
       {content}
     </div>

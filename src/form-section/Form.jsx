@@ -53,17 +53,19 @@ function Form({ handleNext, handlePrev, step }) {
 
       {step === 4 && <Language language={info.language} handleSave={handleSave} />}
 
-      {isPrev && (
-        <Button text="Prev" className="form-btn" handleClick={handlePrev} />
-      )}
-      {isNext && (
-        <Button
-          text="Next"
-          className="form-btn"
-          id="formBtn"
-          handleClick={handleNext}
-        />
-      )}
+      <div className="form--nav-btns">
+        {isPrev && (
+          <Button text="Prev" className="form-btn" handleClick={handlePrev} />
+        )}
+        {isNext && (
+          <Button
+            text="Next"
+            className="form-btn"
+            id="formBtn"
+            handleClick={handleNext}
+          />
+        )}
+      </div>
     </form>
   );
 }

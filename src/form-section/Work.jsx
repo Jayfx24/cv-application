@@ -154,7 +154,7 @@ function WorkExperience({ work, handleSave }) {
   }
 
   return (
-    <div className="work-experience">
+    <div className="form--section work-experience">
       {workList.length > 0 && <ItemList lists={listItems} />}
 
       {content}

@@ -107,7 +107,7 @@ function Skills({ skills, handleSave }) {
   }
 
   return (
-    <div className="skills">
+    <div className="form--section skills">
       {skillList.length > 0 && <ItemList lists={listItems} />}
       {content}
     </div>

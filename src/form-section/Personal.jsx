@@ -25,7 +25,7 @@ function Personal({ personal, handleSave }) {
   }
 
   return (
-    <div className="profile">
+    <div className="form--section profile">
       {" "}
       <div className="form-group">
         <label htmlFor="firstName">First Name</label>
@@ -85,12 +85,12 @@ function Personal({ personal, handleSave }) {
           value={profile.address}
         />
       </div>
-      <div className="form-group">
+      <div className="form-group profile--summary">
         <label htmlFor="summary">Personal Summary</label>
         <textarea
           name="summary"
           id="summary"
-          onChange={(e) => onChange(e, category)}
+            onChange={(e) => onChange(e, category)}
           value={profile.summary}
         ></textarea>
       </div>
