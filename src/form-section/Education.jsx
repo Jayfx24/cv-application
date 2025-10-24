@@ -67,7 +67,7 @@ function Education({ education, handleSave }) {
     content = <Button text="Add More" handleClick={handleAddSchool} />;
   } else {
     content = (
-      <div className="education">
+      <>
         <div className="form-group">
           <label htmlFor="school"> School Name </label>
           <Input
@@ -117,14 +117,13 @@ function Education({ education, handleSave }) {
           onSave={handleNewSchool}
           id="educationBtn"
         />
-      </div>
+      </>
     );
   }
 
   return (
-    <div>
+    <div className="education" >
       {eduList.length > 0 && <ItemList lists={listItems} />}
-      <br />
       {content}
     </div>
   );

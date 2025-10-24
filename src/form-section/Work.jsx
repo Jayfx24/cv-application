@@ -11,6 +11,7 @@ function WorkExperience({ work, handleSave }) {
     startDate: "",
     endDate: "",
     id: "",
+    roles: ["", "", ""],
   };
   const [workList, setWorkList] = useState(work);
   const [currentWork, setCurrentWork] = useState(obj);
@@ -26,6 +27,17 @@ function WorkExperience({ work, handleSave }) {
     const { name, value } = e.target;
     const updated = { ...currentWork, [name]: value };
     setCurrentWork(updated);
+  }
+
+  function handleRoleChange(e, index) {
+    const { name, value } = e.target;
+    const updatedRoles = [...currentWork.roles];
+    updatedRoles[index] = value;
+
+    setCurrentWork({
+      ...currentWork,
+      roles: updatedRoles,
+    });
   }
 
   function handleNewWork() {
@@ -68,7 +80,7 @@ function WorkExperience({ work, handleSave }) {
     content = <Button text="Add More" handleClick={handleAddWork} />;
   } else {
     content = (
-      <div className="work-experience">
+      <>
         <div className="form-group">
           <label htmlFor="company"> Company Name </label>
           <Input
@@ -109,6 +121,22 @@ function WorkExperience({ work, handleSave }) {
               value={currentWork.endDate}
             />
           </div>
+
+          <div className="roles">
+            <fieldset>
+              <legend>Responsibilities</legend>
+              <span></span>
+              {currentWork.roles.map((role, index) => (
+                <Input
+                  key={index}
+                  className="role-item"
+                  value={role}
+                  placeholder={`Responsibility ${index + 1}`}
+                  onChange={(e) => handleRoleChange(e, index)}
+                />
+              ))}
+            </fieldset>
+          </div>
         </div>
         {/* <Button
           text={status.update ? "Update" : "Save"}
@@ -121,14 +149,14 @@ function WorkExperience({ work, handleSave }) {
           onSave={handleNewWork}
           id="workBtn"
         />
-      </div>
+      </>
     );
   }
 
   return (
-    <div>
+    <div className="work-experience">
       {workList.length > 0 && <ItemList lists={listItems} />}
-      <br />
+
       {content}
     </div>
   );

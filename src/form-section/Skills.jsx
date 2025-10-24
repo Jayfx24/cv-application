@@ -2,6 +2,8 @@ import Input from "../components/ui/Input";
 import Button from "../components/ui/Button";
 import { useState } from "react";
 import { ListItem, ItemList } from "../components/ListItems";
+import { SaveUpdateButton } from "../components/ui/Button";
+
 
 // Separate every tool with a comma
 function Skills({ skills, handleSave }) {
@@ -24,7 +26,7 @@ function Skills({ skills, handleSave }) {
     setCurrentSkill(updated);
   }
 
-  function handleNewWork() {
+  function handleNewSkill() {
     const newItem = { id: crypto.randomUUID(), ...currentSkill };
     const updatedList = [...skillList, newItem];
 
@@ -41,7 +43,7 @@ function Skills({ skills, handleSave }) {
       ...prev,
       show: true,
     }));
-    setCurrentSkill(obj)
+    setCurrentSkill(obj);
   }
 
   function handleEdit(data) {
@@ -70,14 +72,14 @@ function Skills({ skills, handleSave }) {
     content = <Button text="Add More" handleClick={handleAddNew} />;
   } else {
     content = (
-      <div className="skills">
-        {/* <h2>Technical Skill</h2> */}
+      <>
+        <h3>Technical Skill</h3>
 
         <div className="form-group">
-          <label htmlFor="technicalSkills"> Technical Skill </label>
+          <label htmlFor="technical-skills"> Technical Skill </label>
           <Input
             placeholder="Developer"
-            id="technicalSkills"
+            id="technical-skills"
             name="name"
             onChange={handleChange}
             value={currentSkill.name}
@@ -85,26 +87,27 @@ function Skills({ skills, handleSave }) {
         </div>
 
         <div className="form-group">
-          <label htmlFor="technicalTools"> Tools </label>
+          <label htmlFor="technical-tools"> Tools </label>
           <Input
             placeholder="Vim, Git"
-            id="technicalTools"
+            id="technical-tools"
             name="tools"
             onChange={handleChange}
             value={currentSkill.tools}
           />
         </div>
-        <Button
-          text={status.update ? "Update" : "Save"}
-          id="skillsBtn"
-          handleClick={status.update ? handleUpdate : handleNewWork}
+        <SaveUpdateButton
+          isUpdate={status.update}
+          onUpdate={handleUpdate}
+          onSave={handleNewSkill}
+          id="skill-btn"
         />
-      </div>
+      </>
     );
   }
 
   return (
-    <div className="">
+    <div className="skills">
       {skillList.length > 0 && <ItemList lists={listItems} />}
       {content}
     </div>

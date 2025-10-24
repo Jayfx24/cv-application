@@ -25,7 +25,7 @@ function Personal({ personal, handleSave }) {
   }
 
   return (
-    <>
+    <div className="profile">
       {" "}
       <div className="form-group">
         <label htmlFor="firstName">First Name</label>
@@ -94,7 +94,7 @@ function Personal({ personal, handleSave }) {
           value={profile.summary}
         ></textarea>
       </div>
-    </>
+    </div>
   );
 }
 

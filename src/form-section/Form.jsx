@@ -4,6 +4,8 @@ import Personal from "./Personal";
 import Education from "./Education";
 import WorkExperience from "./Work";
 import Skills from "./Skills";
+import Language from "./Language";
+
 
 function Form({ handleNext, handlePrev, step }) {
   const formData = {
@@ -11,12 +13,13 @@ function Form({ handleNext, handlePrev, step }) {
     education: [],
     work: [],
     skills: [],
+    language:[]
   };
 
   const [info, setInfo] = useState(formData);
-  const categories = ["Personal", "Education", "Work", "Skills"];
+  const categories = ["Personal", "Education", "Work", "Skills",'Language'];
   const currentCategory = categories[step];
-  const isNext = step < 3;
+  const isNext = step < categories.length - 1;
   const isPrev = step >= 1;
 
   function handleSave(items, category) {
@@ -47,6 +50,8 @@ function Form({ handleNext, handlePrev, step }) {
         <WorkExperience work={info.work} handleSave={handleSave} handleChange={handleChange} />
       )}
       {step === 3 && <Skills skills={info.skills} handleSave={handleSave} />}
+
+      {step === 4 && <Language language={info.language} handleSave={handleSave} />}
 
       {isPrev && (
         <Button text="Prev" className="form-btn" handleClick={handlePrev} />

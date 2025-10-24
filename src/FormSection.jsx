@@ -4,12 +4,16 @@ import ProfileIcon from "./assets/icons/profile.svg?react";
 import EducationIcon from "./assets/icons/Education.svg?react";
 import WorkIcon from "./assets/icons/work.svg?react";
 import SkillsIcon from "./assets/icons/skills.svg?react";
+import LanguageIcon from "./assets/icons/language.svg?react";
+
+
 
 const icons = [
   { icon: ProfileIcon, name: "Personal" },
   { icon: EducationIcon, name: "Education" },
   { icon: WorkIcon, name: "Work" },
   { icon: SkillsIcon, name: "Skills" },
+  { icon: LanguageIcon, name: "Language" },
 ];
 
 function FormSection() {
