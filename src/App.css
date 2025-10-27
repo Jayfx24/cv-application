@@ -104,6 +104,7 @@
   gap: 1rem;
 }
 
+.profile--job-title,
 .profile--summary {
   grid-column: 1 / -1;
 }
