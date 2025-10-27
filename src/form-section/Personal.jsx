@@ -3,6 +3,7 @@ import Input from "../components/ui/Input";
 
 function Personal({ personal, handleSave }) {
   const defaultProfile = {
+    jobTitle: "",
     firstName: "",
     lastName: "",
     dob: "",
@@ -27,6 +28,16 @@ function Personal({ personal, handleSave }) {
   return (
     <div className="form--section profile">
       {" "}
+      <div className="form-group profile--job-title">
+        <label htmlFor="jobTitle">Job Title</label>
+        <Input
+          placeholder="Marketing Director"
+          id="jobTitle"
+          onChange={onChange}
+          value={profile.jobTitle}
+        />
+      </div>
+
       <div className="form-group">
         <label htmlFor="firstName">First Name</label>
         <Input
