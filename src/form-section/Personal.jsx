@@ -1,7 +1,7 @@
 import { useState } from "react";
 import Input from "../components/ui/Input";
 
-function Personal({ personal, handleSave }) {
+function Personal({ profileData, handleSave }) {
   const defaultProfile = {
     jobTitle: "",
     firstName: "",
@@ -14,15 +14,13 @@ function Personal({ personal, handleSave }) {
   };
 
   const [profile, setProfile] = useState(
-    Object.keys(personal).length > 0 ? personal : defaultProfile
+    Object.keys(profileData).length > 0 ? profileData : defaultProfile
   );
-  const category = "personalInfo";
-
   function onChange(e) {
     const { name, value } = e.target;
     const newData = { ...profile, [name]: value };
     setProfile(newData);
-    handleSave(newData, category);
+    handleSave(newData);
   }
 
   return (
@@ -101,7 +99,7 @@ function Personal({ personal, handleSave }) {
         <textarea
           name="summary"
           id="summary"
-            onChange={(e) => onChange(e, category)}
+            onChange={(e) => onChange(e)}
           value={profile.summary}
         ></textarea>
       </div>

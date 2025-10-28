@@ -5,7 +5,6 @@ import { ListItem, ItemList } from "../components/ListItems";
 import { SaveUpdateButton } from "../components/ui/Button";
 
 function Education({ education, handleSave }) {
-  const category = "education";
   const newSchool = {
     school: "",
     degree: "",
@@ -40,7 +39,7 @@ function Education({ education, handleSave }) {
     const newItem = { id: crypto.randomUUID(), ...currentEducation };
     const updatedList = [...eduList, newItem];
     setEduList(updatedList);
-    handleSave(updatedList, category);
+    handleSave(updatedList);
     setStatus((prev) => ({ ...prev, show: false }));
   }
 
@@ -59,7 +58,7 @@ function Education({ education, handleSave }) {
       item.id === currentEducation.id ? currentEducation : item
     );
     setEduList(updated);
-    handleSave(updated, category);
+    handleSave(updated);
     setStatus({ show: false, update: false });
   }
 

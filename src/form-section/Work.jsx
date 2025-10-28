@@ -19,7 +19,7 @@ function WorkExperience({ work, handleSave }) {
     show: workList.length === 0 ? true : false,
     update: false,
   });
-  const category = "work";
+
 
   let content;
 
@@ -45,7 +45,7 @@ function WorkExperience({ work, handleSave }) {
 
     const updatedList = [...workList, newItem];
     setWorkList(updatedList);
-    handleSave(updatedList, category);
+    handleSave(updatedList, );
     setStatus((prev) => ({ ...prev, show: false }));
   }
 
@@ -64,7 +64,7 @@ function WorkExperience({ work, handleSave }) {
       item.id === currentWork.id ? currentWork : item
     );
     setWorkList(updated);
-    handleSave(updated, category);
+    handleSave(updated, );
     setStatus({ show: false, update: false });
   }
 

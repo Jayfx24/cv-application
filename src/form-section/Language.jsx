@@ -5,7 +5,7 @@ import Button from "../components/ui/Button";
 import { ListItem, ItemList } from "../components/ListItems";
 
 function Language({ language, handleSave }) {
-  const category = "language";
+ 
   const obj = {
     language: "",
     proficiency: "basic",
@@ -29,7 +29,7 @@ function Language({ language, handleSave }) {
     const updatedList = [...languageList, newItem];
 
     setLanguageList(updatedList);
-    handleSave(updatedList, category);
+    handleSave(updatedList);
     setStatus((prev) => ({
       ...prev,
       show: false,
@@ -54,7 +54,7 @@ function Language({ language, handleSave }) {
       item.id === currentLanguage.id ? currentLanguage : item
     );
     setLanguageList(updated);
-    handleSave(updated, category);
+    handleSave(updated);
     setStatus({ show: false, update: false });
   }
 

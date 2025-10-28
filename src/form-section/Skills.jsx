@@ -7,7 +7,6 @@ import { SaveUpdateButton } from "../components/ui/Button";
 
 // Separate every tool with a comma
 function Skills({ skills, handleSave }) {
-  const category = "skills";
   const obj = {
     name: "",
     tools: "",
@@ -31,7 +30,7 @@ function Skills({ skills, handleSave }) {
     const updatedList = [...skillList, newItem];
 
     setSkillList(updatedList);
-    handleSave(updatedList, category);
+    handleSave(updatedList);
     setStatus((prev) => ({
       ...prev,
       show: false,
@@ -56,7 +55,7 @@ function Skills({ skills, handleSave }) {
       item.id === currentSkill.id ? currentSkill : item
     );
     setSkillList(updated);
-    handleSave(updated, category);
+    handleSave(updated);
     setStatus({ show: false, update: false });
   }
 
