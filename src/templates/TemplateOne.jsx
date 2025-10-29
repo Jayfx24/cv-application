@@ -1,15 +1,11 @@
 import { ListItem, ItemList } from "../components/ListItems";
 
 export default function TemplateOne({ data }) {
-  const profile = data.personalInfo;
-  const skills = data.skills;
-  const languages = data.language;
-  const workEx = data.work;
-  const education = data.education;
+  const { profile, skills, language, work, education } = data;
 
   return (
-    <section className="template-one">
-      <div className="template-heading">
+    <section className="template--one">
+      <div className="template--one-heading">
         <h1 className="heading-name">
           {profile.firstName + " " + profile.lastName}
         </h1>
@@ -17,53 +13,61 @@ export default function TemplateOne({ data }) {
       </div>
 
       <div className="template-left">
-        <div className="template-contact">
-          <h3>CONTACT</h3>
-          <ul className="contact-list">
-            <li className="contact-item">
-              <span className="icon"> {profile.telephone}</span>
-            </li>
-            <li className="contact-item">
-              <span className="icon"> {profile.email}</span>
-            </li>
-            <li className="contact-item">
-              <span className="icon"> {profile.address}</span>
-            </li>
-          </ul>
-        </div>
-        <div className="template-skills">
-          <h3>SKILLS</h3>
-          <ul className="skills-list">
-            {skills.map((skill) => {
-              const tools = skill.tools ? skill.tools.split(",") : [];
+        {profile && (
+          <div className="template--one-contact">
+            <h3>CONTACT</h3>
+            <ItemList className="contact-list">
+              {Object.keys(profile).map(
+                (item, index) =>
+                  ["telephone", "email", "address"].includes(item) && (
+                    <ListItem key={index} className="contact-item">
+                      <span className="icon"> </span>
+                      {profile[item]}
+                    </ListItem>
+                  )
+              )}
+            </ItemList>
+          </div>
+        )}
+        {skills && (
+          <div className="template--one-skills">
+            <h3>SKILLS</h3>
+            <ItemList className="skills-list">
+              {skills.map((skill) => {
+                const tools = skill.tools ? skill.tools.split(",") : [];
 
-              return (
-                <li key={skill.id}>
-                  <strong>{skill.name} </strong>
-                  {tools.length > 0 && (
-                    <ul className="tool-list">
-                      {tools.map((tool, i) => (
-                        <li key={i} className="tool-item">
-                          {tool.trim()}
-                        </li>
-                      ))}
-                    </ul>
-                  )}
-                </li>
-              );
-            })}
-          </ul>
-        </div>
+                return (
+                  <ListItem key={skill.id}>
+                    <strong>{skill.name} </strong>
+                    {tools.length > 0 && (
+                      <ItemList className="tool-list">
+                        {tools.map((tool, i) => (
+                          <ListItem key={i} className="tool-item">
+                            {tool.trim()}
+                          </ListItem>
+                        ))}
+                      </ItemList>
+                    )}
+                  </ListItem>
+                );
+              })}
+            </ItemList>
+          </div>
+        )}
 
-        <div className="template-language">
-          <h3>Languages</h3>
-          <ul className="language-list">
-            {languages &&
-              languages.map(({ language, proficiency }) => (
-                <li className="language">{language + " "(proficiency)}</li>
-              ))}
-          </ul>
-        </div>
+        {language && (
+          <div className="template--one-language">
+            <h3>Languages</h3>
+            <ul className="language-list">
+              {language &&
+                language.map(({ language, proficiency }, index) => (
+                  <li key={index} className="language">
+                    {language + " " + proficiency}
+                  </li>
+                ))}
+            </ul>
+          </div>
+        )}
       </div>
 
       <div className="template-right">
@@ -73,58 +77,60 @@ export default function TemplateOne({ data }) {
             <p>{profile.summary}</p>
           </div>
         )}
-        {workEx && (
-          <div className="template-work">
+        {work && (
+          <div className="template--one-work">
             <h3>WORK EXPERIENCE</h3>
-            <ul className="work-list">
-              {workEx.map((work) => {
-                const roles = work.roles;
+            <ItemList className="work-list">
+              {work.map((exp) => {
+                const roles = exp.roles;
                 return (
-                  <li className="work-item" key={work.id}>
+                  <ListItem className="work-item" key={exp.id}>
                     <div className="work-heading">
                       <div className="work-title">
-                        <h4>{work.company}</h4>
-                        <h5>{work.position}</h5>
+                        <h4>{exp.company}</h4>
+                        <h5>{exp.position}</h5>
                       </div>
                       <p className="work-period">
-                        {work.startDate + "-" + work.endDate}
+                        {exp.startDate + " - " + exp.endDate}
                       </p>
                     </div>
-                    <ul className="role-list">
+                    <ItemList className="role-list">
                       {roles.map((role, i) => (
-                        <li className="role-item" key={i}>
+                        <ListItem className="role-item" key={i}>
                           {role}
-                        </li>
+                        </ListItem>
                       ))}
-                    </ul>
-                  </li>
+                    </ItemList>
+                  </ListItem>
                 );
               })}
-            </ul>
+            </ItemList>
           </div>
         )}
 
-        <div className="template-education">
-          <h3>EDUCATION</h3>
-          <ul className="education-list">
-            {education.map((edu) => {
-              return (
-                <li>
-                  {" "}
-                  <div className="education-heading">
-                    <div className="education-title">
-                      <h4>{work.degree}</h4>
-                      <h5>{work.school}</h5>
+        {education && (
+          <div className="template--one-education">
+            <h3>EDUCATION</h3>
+            <ItemList className="education-list">
+              {education.map((edu, index) => {
+                return (
+                  <ListItem key={index}>
+                    {" "}
+                    <div className="education-heading">
+                      <div className="education-title">
+                        <h4>{edu.degree}</h4>
+                        <h5>{edu.school}</h5>
+                      </div>
+                      <p className="education-period">
+                        {education.startDate + " - " + education.endDate}
+                      </p>
                     </div>
-                    <p className="education-period">
-                      {education.startDate + "-" + education.endDate}
-                    </p>
-                  </div>
-                </li>
-              );
-            })}
-          </ul>
-        </div>
+                  </ListItem>
+                );
+              })}
+            </ItemList>
+          </div>
+        )}
       </div>
     </section>
   );
