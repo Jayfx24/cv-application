@@ -10,18 +10,17 @@
 
 
 #root {
-  width: 100%;
-  height: 100%;
+
   display: flex;
-  align-items: center;
-  justify-content: center;
+  /* align-items: center; */
+  /* justify-content: center; */
 }
 
 .wrapper {
   /* width: calc(920px - 20vw); */
   width: 100%;
   max-width: 1250px;
-  min-height: 700px;
+  min-height: 100vh;
 
   display: flex;
   border: var(--border);
@@ -51,6 +50,7 @@
 }
 
 .display {
+  /* aspect-ratio: 1 / 1.414; */
 
 }
 
@@ -115,6 +115,76 @@
 /* .profile :required {
   border: 1px solid red;
 } */
+
+
+/* templates */
+
+.template--one {
+  padding: 3rem 1.5rem;
+
+  display: grid;
+  grid-template-columns: 300px 1fr;
+  gap: 3rem;
+}
+
+.template--one-heading {
+  border-block-end: var(--border);
+  /* margin-block-end: 2rem; */
+  grid-column: 1 / -1;
+
+
+  .heading-name {
+    font-size: 3.2rem;
+  }
+
+  .heading-job-title {
+    font-size: 2rem;
+    font-weight: 100;
+  }
+}
+
+.template-left,.template-right{
+   display: grid;
+  gap: 1.25rem;
+  align-content: start;
+}
+
+.template--one h3 {
+  font-size: 1.5rem;
+  border-block-end: var(--border);
+  margin-block-end: .5rem;
+}
+
+
+
+
+.work-heading{
+  display: flex;
+  justify-content: space-between;
+  margin-block-end: .5rem;
+}
+
+.work-list{
+  display: grid;
+  gap: 1.25rem;
+}
+
+.work-heading h4, .work-heading h5{
+  font-size: 1.15rem;
+  font-weight: 100;
+  line-height: 1.25em;
+}
+
+.work-heading h4{
+  font-weight: 600;
+}
+
+
+
+.role-list{
+  list-style:circle;
+  margin-inline-start: 2rem;
+}
 
 /* 
 

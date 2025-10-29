@@ -6,7 +6,14 @@ import WorkExperience from "./Work";
 import Skills from "./Skills";
 import Language from "./Language";
 
-function Form({ handleNext, handlePrev, step, hand }) {
+function Form({
+  info,
+  handleNext,
+  handlePrev,
+  step,
+  handleSave,
+  currentCategory,
+}) {
   const formData = {
     profile: {},
     education: [],
@@ -15,17 +22,10 @@ function Form({ handleNext, handlePrev, step, hand }) {
     language: [],
   };
 
-  const [info, setInfo] = useState(formData);
-  const categories = ["profile", "education", "work", "skills", "language"];
-  const currentCategory = categories[step];
-  const isNext = step < categories.length - 1;
+  const isNext = step < Object.keys(info).length - 1;
   const isPrev = step >= 1;
 
-  function handleSave(items, category = currentCategory) {
-    if (!(category in info)) return;
-    setInfo((prev) => ({ ...prev, [category]: items }));
-  }
-  console.log(info[currentCategory])
+  console.log(info[currentCategory]);
   return (
     <form className="form">
       <div className="category">

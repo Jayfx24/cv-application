@@ -1,5 +1,6 @@
-export function ItemList({ lists, className }) {
-  return <ul className={className}>{lists}</ul>;
+export function ItemList({ children, lists, className }) {
+  // need to refactor - remove lists and only use children
+  return <ul className={className}>{lists ? lists : children}</ul>;
 }
 
 export function ListItem({ children, onClick, className }) {

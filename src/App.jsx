@@ -1,15 +1,9 @@
 // import reactLogo from './assets/react.svg'
 import "./App.css";
-import FormSection from "./FormSection";
+import CVBuilder from "./CVBuilder";
 
 function App() {
-  return (
-    <div className="wrapper">
-      <FormSection />
-      <div className="display"></div>
-    </div>
-  );
+  return <CVBuilder />;
 }
 
 export default App;
-
