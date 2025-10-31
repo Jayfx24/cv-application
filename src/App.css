@@ -3,30 +3,30 @@
 :root {
 
   --border: 1px solid;
-  --spacing-2: 2rem
+  --spacing-2: 2rem;
+  --h1: 2.5rem;
+  --h2: 2rem;
+  --h3: 1.25rem;
+  --h4: 1.15rem
 }
 
 
 
 
-#root {
-
-  display: flex;
-  /* align-items: center; */
-  /* justify-content: center; */
-}
+#root {}
 
 .wrapper {
   /* width: calc(920px - 20vw); */
   width: 100%;
-  max-width: 1250px;
+  max-width: 1450px;
   min-height: 100vh;
 
   display: flex;
   border: var(--border);
   padding: 2rem;
   gap: 2rem;
-  /* justify-content: space-evenly; */
+  justify-content: space-evenly;
+  margin-inline: auto;
 
 }
 
@@ -34,6 +34,8 @@
 
 .form-section {
   width: 100%;
+  min-width: 100px;
+  width: 500px;
 }
 
 .icon-tray {
@@ -44,12 +46,13 @@
 
 .form,
 .display {
-  width: 100%;
+
   min-height: 400px;
   border: var(--border);
 }
 
 .display {
+  width: 800px;
   /* aspect-ratio: 1 / 1.414; */
 
 }
@@ -112,19 +115,44 @@
 
 
 
-/* .profile :required {
-  border: 1px solid red;
-} */
-
 
 /* templates */
 
-.template--one {
+.template {
   padding: 3rem 1.5rem;
+}
 
+.template .name {
+  font-size: var(--h1);
+  text-transform: uppercase;
+}
+
+.template .job-title {
+  font-size: var(--h2);
+  font-weight: 100;
+  text-transform: uppercase;
+
+}
+
+.row {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+
+}
+
+.main-list {
+  display: grid;
+  gap: 1rem;
+  position: relative;
+
+}
+
+/*  */
+.template--one {
   display: grid;
   grid-template-columns: 300px 1fr;
-  gap: 3rem;
+  gap: 2rem;
 }
 
 .template--one-heading {
@@ -133,18 +161,11 @@
   grid-column: 1 / -1;
 
 
-  .heading-name {
-    font-size: 3.2rem;
-  }
-
-  .heading-job-title {
-    font-size: 2rem;
-    font-weight: 100;
-  }
 }
 
-.template-left,.template-right{
-   display: grid;
+.template-left,
+.template-right {
+  display: grid;
   gap: 1.25rem;
   align-content: start;
 }
@@ -152,84 +173,103 @@
 .template--one h3 {
   font-size: 1.5rem;
   border-block-end: var(--border);
-  margin-block-end: .5rem;
+  margin-block-end: 1rem;
+  line-height: 1em;
 }
 
 
+.template--one .contact-item {
+  margin-block-end: 1rem;
+}
 
+.template-icon {
+  width: 24px;
+  height: 24px;
+  color: inherit;
+}
 
-.work-heading{
+.work-heading {
   display: flex;
   justify-content: space-between;
   margin-block-end: .5rem;
 }
 
-.work-list{
-  display: grid;
-  gap: 1.25rem;
-}
 
-.work-heading h4, .work-heading h5{
+
+
+.work-heading h4,
+.work-heading h5 {
   font-size: 1.15rem;
   font-weight: 100;
   line-height: 1.25em;
 }
 
-.work-heading h4{
+.work-heading h4 {
   font-weight: 600;
 }
 
-
-
-.role-list{
-  list-style:circle;
-  margin-inline-start: 2rem;
+.work-item {
+  /* border: var(--border); */
+  /* list-style: circle; */
 }
 
-/* 
+.sub-list {
+  padding-inline-start: 1rem;
+  list-style: circle;
 
-#root {
-  max-width: 1280px;
-  margin: 0 auto;
-  padding: 2rem;
-  text-align: center;
 }
 
-.logo {
-  height: 6em;
-  padding: 1.5em;
-  will-change: filter;
-  transition: filter 300ms;
+.role-item::marker {
+  /* color: black; */
 }
 
-.logo:hover {
-  filter: drop-shadow(0 0 2em #646cffaa);
+.template--two>div {
+  padding-top: 2rem;
 }
 
-.logo.react:hover {
-  filter: drop-shadow(0 0 2em #61dafbaa);
+.template--two>div:not(.template--two-heading) {
+  display: grid;
+  grid-template-columns: 200px 1fr;
 }
 
-@keyframes logo-spin {
-  from {
-    transform: rotate(0deg);
+.template--two-heading {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+
+}
+
+.template--two-contact .contact-list {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+}
+
+.hr-wrapper> :first-child {
+  margin-block-end: 2rem;
+}
+
+.address {
+  grid-column: 1/-1;
+}
+
+.contact-item strong {
+  text-transform: capitalize;
+}
+
+.template--two h4 {
+  /* line-height: 1.6; */
+}
+
+
+.tool-list {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+}
+
+
+@media (max-width:700px) {
+  .template--two>div:not(.template--two-heading),
+  .template--two-contact .contact-list {
+    grid-template-columns: 1fr;
   }
-
-  to {
-    transform: rotate(360deg);
-  }
 }
-
-@media (prefers-reduced-motion: no-preference) {
-  a:nth-of-type(2) .logo {
-    animation: logo-spin infinite 20s linear;
-  }
-}
-
-.card {
-  padding: 2em;
-}
-
-.read-the-docs {
-  color: #888;
-} */

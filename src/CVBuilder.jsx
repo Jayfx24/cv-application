@@ -5,16 +5,26 @@ import EducationIcon from "./assets/icons/Education.svg?react";
 import WorkIcon from "./assets/icons/work.svg?react";
 import SkillsIcon from "./assets/icons/skills.svg?react";
 import LanguageIcon from "./assets/icons/language.svg?react";
+import emailIcon from "./assets/icons/email.svg?react";
+import telephoneIcon from "./assets/icons/telephone.svg?react";
+import locationIcon from "./assets/icons/location.svg?react";
 import Section from "./components/ui/Section";
 import TemplateOne from "./templates/TemplateOne";
+import TemplateTwo from "./templates/TemplateTwo";
 
-const icons = [
+const navIcons = [
   { icon: ProfileIcon, name: "Personal" },
   { icon: EducationIcon, name: "Education" },
   { icon: WorkIcon, name: "Work" },
   { icon: SkillsIcon, name: "Skills" },
   { icon: LanguageIcon, name: "Language" },
 ];
+
+const templateIcon = {
+  email: emailIcon,
+  telephone: telephoneIcon,
+  address: locationIcon,
+};
 
 const sample = {
   profile: {
@@ -116,10 +126,10 @@ function CVBuilder() {
 
   return (
     <Section className="wrapper">
-      <Section className="form-section">
+      {/* <Section className="form-section">
         <div className="icon-tray">
           <ul className="nav-icons">
-            {icons.map((icon, i) => {
+            {navIcons.map((icon, i) => {
               const { icon: Icon, name } = icon;
               return (
                 <li className="nav-icon" key={i}>
@@ -141,9 +151,11 @@ function CVBuilder() {
           handleSave={handleSave}
           currentCategory={currentCategory}
         />
-      </Section>
+      </Section> */}
+
       <Section className="display">
-        <TemplateOne data={sample} />
+        {/* <TemplateOne data={sample} icons={templateIcon} /> */}
+        <TemplateTwo data={sample} icons={templateIcon} />
       </Section>
     </Section>
   );
