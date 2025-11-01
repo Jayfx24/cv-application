@@ -154,8 +154,8 @@ function CVBuilder() {
       </Section> */}
 
       <Section className="display">
-        {/* <TemplateOne data={sample} icons={templateIcon} /> */}
-        <TemplateTwo data={sample} icons={templateIcon} />
+        <TemplateOne data={sample} icons={templateIcon} />
+        {/* <TemplateTwo data={sample} icons={templateIcon} /> */}
       </Section>
     </Section>
   );
