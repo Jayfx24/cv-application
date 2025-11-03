@@ -11,6 +11,7 @@ import locationIcon from "./assets/icons/location.svg?react";
 import Section from "./components/ui/Section";
 import TemplateOne from "./templates/TemplateOne";
 import TemplateTwo from "./templates/TemplateTwo";
+import Button from "./components/ui/Button";
 
 const navIcons = [
   { icon: ProfileIcon, name: "Personal" },
@@ -124,39 +125,52 @@ function CVBuilder() {
     SetStep(n);
   }
 
+  function handleLivePreview(e){
+      const target = e.target
+      const template = document.querySelector('.template')
+      template.classList.toggle('hide')
+  }
+
+
+
   return (
     <Section className="wrapper">
-      {/* <Section className="form-section">
-        <div className="icon-tray">
-          <ul className="nav-icons">
-            {navIcons.map((icon, i) => {
-              const { icon: Icon, name } = icon;
-              return (
-                <li className="nav-icon" key={i}>
-                  <Icon
-                    className="icon"
-                    alt={name + " icon"}
-                    onClick={() => handleJump(i)}
-                  />
-                </li>
-              );
-            })}
-          </ul>
-        </div>
-        <Form
-          info={info}
-          handleNext={handleNext}
-          handlePrev={handlePrev}
-          step={step}
-          handleSave={handleSave}
-          currentCategory={currentCategory}
-        />
-      </Section> */}
+      <div className="live-preview">
+        <Button className="live-preview-btn" text={"Live Preview"} handleClick={handleLivePreview}/>
+      </div>
 
-      <Section className="display">
-        <TemplateOne data={sample} icons={templateIcon} />
-        {/* <TemplateTwo data={sample} icons={templateIcon} /> */}
-      </Section>
+      <div className="form-interface">
+        <Section className="form-section">
+          <div className="icon-tray">
+            <ul className="nav-icons">
+              {navIcons.map((icon, i) => {
+                const { icon: Icon, name } = icon;
+                return (
+                  <li className="nav-icon" key={i}>
+                    <Icon
+                      className="icon"
+                      alt={name + " icon"}
+                      onClick={() => handleJump(i)}
+                    />
+                  </li>
+                );
+              })}
+            </ul>
+          </div>
+          <Form
+            info={info}
+            handleNext={handleNext}
+            handlePrev={handlePrev}
+            step={step}
+            handleSave={handleSave}
+            currentCategory={currentCategory}
+          />
+        </Section>
+        <Section className="display">
+          {/* <TemplateOne data={sample} icons={templateIcon} /> */}
+          <TemplateTwo data={sample} icons={templateIcon} />
+        </Section>
+      </div>
     </Section>
   );
 }
