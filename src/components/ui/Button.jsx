@@ -13,12 +13,13 @@ function Button({ type = "button", text, handleClick, className, id }) {
   );
 }
 
-export function SaveUpdateButton({ isUpdate, onSave, onUpdate, id }) {
+export function SaveUpdateButton({ isUpdate, onSave, onUpdate, id, className = "save-update-btn" }) {
   return (
     <Button
       text={isUpdate ? "Update" : "Save"}
       id={id}
       handleClick={isUpdate ? onUpdate : onSave}
+      className={className}
     />
   );
 }

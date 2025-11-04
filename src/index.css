@@ -63,7 +63,8 @@ button {
   background-color: #1a1a1a;
   background-color: #f9f9f9;
   cursor: pointer;
-  /* transition: border-color 0.25s; */
+  transition: border-color 0.45s;
+  width: 200px;
 }
 
 button:hover {
@@ -87,7 +88,6 @@ svg {
 
 /* 7. Inherit fonts for form controls */
 input,
-button,
 textarea,
 select {
   font: inherit;
@@ -115,6 +115,26 @@ iframe{
   width: 100%;
   height: 100%;
 }
+
+
+input[type="date"]::-webkit-calendar-picker-indicator {
+   font-size: 1.25em;
+}
+
+fieldset{
+
+  margin-block-start: 1.5em;
+  padding:  0.5em ;
+  display: grid;
+  gap: 0.25em;
+
+}
+
+legend{
+ padding-inline-end: 1rem;
+}
+
+
 
 /* @media (prefers-color-scheme: light) {
   :root {
