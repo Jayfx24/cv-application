@@ -21,6 +21,7 @@ function Education({ education, handleSave }) {
 
   let content;
 
+  
   const listItems = eduList.map((item) => (
     <ListItem
       children={item.school}
@@ -38,6 +39,7 @@ function Education({ education, handleSave }) {
   function handleNewSchool() {
     const newItem = { id: crypto.randomUUID(), ...currentEducation };
     const updatedList = [...eduList, newItem];
+    
     setEduList(updatedList);
     handleSave(updatedList);
     setStatus((prev) => ({ ...prev, show: false }));
@@ -121,7 +123,7 @@ function Education({ education, handleSave }) {
   }
 
   return (
-    <div className="form--section education" >
+    <div className="form--section education">
       {eduList.length > 0 && <ItemList lists={listItems} />}
       {content}
     </div>

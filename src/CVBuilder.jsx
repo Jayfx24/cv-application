@@ -12,6 +12,7 @@ import Section from "./components/ui/Section";
 import TemplateOne from "./templates/TemplateOne";
 import TemplateTwo from "./templates/TemplateTwo";
 import Button from "./components/ui/Button";
+import { ListItem, ItemList } from "./components/ListItems";
 
 const navIcons = [
   { icon: ProfileIcon, name: "Personal" },
@@ -110,6 +111,7 @@ function CVBuilder() {
     skills: [],
     language: [],
   });
+  let valid = true;
   const handleNext = () => SetStep(step + 1);
   const handlePrev = () => SetStep(step - 1);
 
@@ -125,18 +127,20 @@ function CVBuilder() {
     SetStep(n);
   }
 
-  function handleLivePreview(e){
-      const target = e.target
-      const template = document.querySelector('.template')
-      template.classList.toggle('hide')
+  function handleLivePreview(e) {
+    const target = e.target;
+    const template = document.querySelector(".template");
+    template.classList.toggle("hide");
   }
-
-
 
   return (
     <Section className="wrapper">
       <div className="live-preview">
-        <Button className="live-preview-btn" text={"Live Preview"} handleClick={handleLivePreview}/>
+        <Button
+          className="live-preview-btn"
+          text={"Live Preview"}
+          handleClick={handleLivePreview}
+        />
       </div>
 
       <div className="form-interface">
@@ -168,11 +172,76 @@ function CVBuilder() {
         </Section>
         <Section className="display">
           {/* <TemplateOne data={sample} icons={templateIcon} /> */}
-          <TemplateTwo data={sample} icons={templateIcon} />
+          {/* <TemplateTwo data={sample} icons={templateIcon} /> */}
         </Section>
       </div>
     </Section>
   );
+}
+
+const sectionsObj = {
+  education: {
+    school: "",
+    degree: "",
+    startDate: "",
+    endDate: "",
+  },
+};
+
+export function useFormSection(items, listDisplay, sectionHTML) {
+  const newObj = sectionsObj[currentCategory];
+  const [list, setList] = useState(items);
+  const [currentItem, setCurrentItem] = useState(newObj);
+  const [showFields, setShowFields] = useState(list.length === 0 ? true : false);
+
+  const listItems = list.map((item) => (
+    <ListItem
+      children={listDisplay}
+      key={item.id}
+      onClick={() => handleEdit(item)}
+    />
+  ));
+
+  function handleChange(e) {
+    const { name, value } = e.target;
+    const updated = { ...currentItem, [name]: value };
+    setCurrentItem(updated);
+  }
+
+  function handleNew() {
+    const newItem = { id: crypto.randomUUID(), ...currentItem };
+    const updatedList = [...list, newItem];
+
+    setList(updatedList);
+    handleSave(updatedList);
+    setShowFields(false);
+  }
+  function handleAdd() {
+    setShowFields(true);
+    setCurrentItem(newObj);
+  }
+
+  function handleEdit(item) {
+    setCurrentItem(item);
+    setShowFields(item);
+  }
+
+   function handleUpdate() {
+    const updated = list.map((item) =>
+      item.id === currentItem.id ? currentItem : item
+    );
+    setList(updated);
+    handleSave(updated);
+    setShowFields(false);
+  }
+
+  if (!showFields){
+    content = <Button text="Add More" handleClick={handleAdd} />;
+  }
+  else{
+    content = sectionHTML
+  }
+
 }
 
 export default CVBuilder;

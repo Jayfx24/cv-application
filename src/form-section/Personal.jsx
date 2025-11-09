@@ -27,17 +27,17 @@ function Personal({ profileData, handleSave }) {
     <div className="form--section profile">
       {" "}
       <div className="form-group profile--job-title">
-        <label htmlFor="jobTitle">Job Title</label>
+        <label htmlFor="jobTitle">Job Title <span className="input-error"></span></label>
         <Input
           placeholder="Marketing Director"
           id="jobTitle"
           onChange={onChange}
           value={profile.jobTitle}
         />
+        
       </div>
-
       <div className="form-group">
-        <label htmlFor="firstName">First Name</label>
+        <label htmlFor="firstName">First Name <span className="input-error"></span></label>
         <Input
           placeholder="John"
           id="firstName"
@@ -46,7 +46,7 @@ function Personal({ profileData, handleSave }) {
         />
       </div>
       <div className="form-group">
-        <label htmlFor="lastName">Last Name</label>
+        <label htmlFor="lastName">Last Name <span className="input-error"></span></label>
         <Input
           placeholder="Doe"
           id="lastName"
@@ -55,7 +55,7 @@ function Personal({ profileData, handleSave }) {
         />
       </div>
       <div className="form-group">
-        <label htmlFor="dob">Date of Birth</label>
+        <label htmlFor="dob">Date of Birth <span className="input-error"></span></label>
         <Input
           type="date"
           placeholder="01/06/1980"
@@ -65,7 +65,7 @@ function Personal({ profileData, handleSave }) {
         />
       </div>
       <div className="form-group">
-        <label htmlFor="email">Email</label>
+        <label htmlFor="email">Email <span className="input-error"></span></label>
         <Input
           type="email"
           placeholder="johndoe@top.edu"
@@ -75,7 +75,7 @@ function Personal({ profileData, handleSave }) {
         />
       </div>
       <div className="form-group">
-        <label htmlFor="telephone">Phone Number</label>
+        <label htmlFor="telephone">Phone Number <span className="input-error"></span></label>
         <Input
           type="tel"
           placeholder="01 66734710"
@@ -86,7 +86,7 @@ function Personal({ profileData, handleSave }) {
         />
       </div>
       <div className="form-group">
-        <label htmlFor="address">Address</label>
+        <label htmlFor="address">Address <span className="input-error"></span></label>
         <Input
           placeholder="Odin city,Odin"
           id="address"
@@ -99,7 +99,7 @@ function Personal({ profileData, handleSave }) {
         <textarea
           name="summary"
           id="summary"
-            onChange={(e) => onChange(e)}
+          onChange={(e) => onChange(e)}
           value={profile.summary}
         ></textarea>
       </div>
