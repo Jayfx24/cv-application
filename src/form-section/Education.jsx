@@ -4,7 +4,7 @@ import Button from "../components/ui/Button";
 import { ListItem, ItemList } from "../components/ListItems";
 import { SaveUpdateButton } from "../components/ui/Button";
 
-function Education({ education, handleSave }) {
+function Education({ education, handleSave, useFormSection }) {
   const newSchool = {
     school: "",
     degree: "",

@@ -12,7 +12,7 @@ import Section from "./components/ui/Section";
 import TemplateOne from "./templates/TemplateOne";
 import TemplateTwo from "./templates/TemplateTwo";
 import Button from "./components/ui/Button";
-import { ListItem, ItemList } from "./components/ListItems";
+
 
 const navIcons = [
   { icon: ProfileIcon, name: "Personal" },
@@ -168,6 +168,7 @@ function CVBuilder() {
             step={step}
             handleSave={handleSave}
             currentCategory={currentCategory}
+           
           />
         </Section>
         <Section className="display">
@@ -188,60 +189,6 @@ const sectionsObj = {
   },
 };
 
-export function useFormSection(items, listDisplay, sectionHTML) {
-  const newObj = sectionsObj[currentCategory];
-  const [list, setList] = useState(items);
-  const [currentItem, setCurrentItem] = useState(newObj);
-  const [showFields, setShowFields] = useState(list.length === 0 ? true : false);
 
-  const listItems = list.map((item) => (
-    <ListItem
-      children={listDisplay}
-      key={item.id}
-      onClick={() => handleEdit(item)}
-    />
-  ));
-
-  function handleChange(e) {
-    const { name, value } = e.target;
-    const updated = { ...currentItem, [name]: value };
-    setCurrentItem(updated);
-  }
-
-  function handleNew() {
-    const newItem = { id: crypto.randomUUID(), ...currentItem };
-    const updatedList = [...list, newItem];
-
-    setList(updatedList);
-    handleSave(updatedList);
-    setShowFields(false);
-  }
-  function handleAdd() {
-    setShowFields(true);
-    setCurrentItem(newObj);
-  }
-
-  function handleEdit(item) {
-    setCurrentItem(item);
-    setShowFields(item);
-  }
-
-   function handleUpdate() {
-    const updated = list.map((item) =>
-      item.id === currentItem.id ? currentItem : item
-    );
-    setList(updated);
-    handleSave(updated);
-    setShowFields(false);
-  }
-
-  if (!showFields){
-    content = <Button text="Add More" handleClick={handleAdd} />;
-  }
-  else{
-    content = sectionHTML
-  }
-
-}
 
 export default CVBuilder;
