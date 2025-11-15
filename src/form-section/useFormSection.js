@@ -1,14 +1,13 @@
 import { useState } from "react";
-export default function useFormSection(handleSave,categoryItems, newObj) {
+export default function useFormSection(handleSave, categoryItems, newObj) {
   const [items, setItems] = useState(categoryItems);
   const [currentItem, setCurrentItem] = useState(newObj);
   const [status, setStatus] = useState({
     show: items.length === 0 ? true : false,
     update: false,
   });
-  
 
-   function handleChange(e) {
+  function handleChange(e) {
     const { name, value } = e.target;
     const updated = { ...currentItem, [name]: value };
     setCurrentItem(updated);
@@ -40,13 +39,17 @@ export default function useFormSection(handleSave,categoryItems, newObj) {
     handleSave(updated);
     setStatus({ show: false, update: false });
   }
-   function handleDelete() {
-    const updated = items.filter((item) =>
-      item.id !== currentItem.id
-    );
+  // handle Delete
+  function handleDelete(deleteItem) {
+    const updated = items.filter((item) => item.id !== deleteItem.id);
     setItems(updated);
     handleSave(updated);
-    setStatus({ show: false, update: false });
+    setCurrentItem(newObj)
+    setStatus({
+      show: items.length < 1 ? true : false,
+      update: false,
+    });
+    
   }
 
   return {
@@ -59,7 +62,6 @@ export default function useFormSection(handleSave,categoryItems, newObj) {
     handleUpdate,
     handleNew,
     setCurrentItem,
+    handleDelete,
   };
-
-
 }

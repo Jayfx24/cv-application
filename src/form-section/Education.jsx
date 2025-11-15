@@ -22,6 +22,7 @@ function Education({ education, handleSave }) {
     handleEdit,
     handleUpdate,
     handleNew,
+    handleDelete,
   } = useFormSection(handleSave,education, newSchool);
 
   
@@ -29,11 +30,25 @@ function Education({ education, handleSave }) {
 
   const listItems = items.map((item) => (
     <ListItem
-      children={item.school}
-      key={item.id}
+      className="form-section-item education-item"
       onClick={() => handleEdit(item)}
-    />
+      key={item.id}
+    >
+      {" "}
+      <span className="form-section-item-title">{item.school}</span>
+      {!status.update && (
+        <Button
+          text="Delete"
+          className="form-section-item-delete"
+          handleClick={(e) => {
+            e.stopPropagation();
+            handleDelete(item);
+          }}
+        />
+      )}
+    </ListItem>
   ));
+
 
 
   if (!status.show) {
@@ -94,7 +109,7 @@ function Education({ education, handleSave }) {
 
   return (
     <div className="form--section education">
-      {items.length > 0 && <ItemList lists={listItems} />}
+      {items.length > 0 && <ItemList lists={listItems}  className="form-section-items education-items"/>}
      
       {content}
     </div>

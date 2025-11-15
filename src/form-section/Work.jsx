@@ -23,6 +23,7 @@ function WorkExperience({ work, handleSave }) {
     handleUpdate,
     handleNew,
     setCurrentItem,
+    handleDelete,
   } = useFormSection(handleSave, work, newWork);
 
   let content;
@@ -40,10 +41,23 @@ function WorkExperience({ work, handleSave }) {
 
   const listItems = items.map((item) => (
     <ListItem
-      children={item.company}
-      key={item.id}
+      className="form-section-item company-item"
       onClick={() => handleEdit(item)}
-    />
+      key={item.id}
+    >
+      {" "}
+      <span className="form-section-item-title">{item.company}</span>
+      {!status.update && (
+        <Button
+          text="Delete"
+          className="form-section-item-delete"
+          handleClick={(e) => {
+            e.stopPropagation();
+            handleDelete(item);
+          }}
+        />
+      )}
+    </ListItem>
   ));
 
   if (!status.show) {
@@ -121,11 +135,16 @@ function WorkExperience({ work, handleSave }) {
 
   return (
     <div className="form--section work-experience">
-      {items.length > 0 && <ItemList lists={listItems} />}
+      {items.length > 0 && <ItemList lists={listItems}  className="form-section-items work-items"/>}
 
       {content}
     </div>
   );
+}
+
+function validate (currentItem){
+
+
 }
 
 export default WorkExperience;

@@ -20,19 +20,33 @@ function Language({ language, handleSave }) {
       handleEdit,
       handleUpdate,
       handleNew,
+      handleDelete,
     } = useFormSection(handleSave, language, obj);
  
   let content;
 
 
-
-  const listItems = items.map((item) => (
+ const listItems = items.map((item) => (
     <ListItem
-      children={item.language}
-      key={item.id}
+      className="form-section-item language-item"
       onClick={() => handleEdit(item)}
-    />
+      key={item.id}
+    >
+      {" "}
+      <span className="form-section-item-title">{item.language}</span>
+      {!status.update && (
+        <Button
+          text="Delete"
+          className="form-section-item-delete"
+          handleClick={(e) => {
+            e.stopPropagation();
+            handleDelete(item);
+          }}
+        />
+      )}
+    </ListItem>
   ));
+
 
   if (!status.show) {
     content = <Button text="Add More" handleClick={handleAdd} />;
@@ -76,7 +90,7 @@ function Language({ language, handleSave }) {
 
   return (
     <div className="form--section languages">
-      {items.length > 0 && <ItemList lists={listItems} />}
+      {items.length > 0 && <ItemList lists={listItems} className="form-section-items language-items" />}
       {content}
     </div>
   );
