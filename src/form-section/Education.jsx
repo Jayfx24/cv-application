@@ -1,10 +1,11 @@
-import { useState } from "react";
 import Input from "../components/ui/Input";
 import Button from "../components/ui/Button";
 import { ListItem, ItemList } from "../components/ListItems";
 import { SaveUpdateButton } from "../components/ui/Button";
+import useFormSection from "./useFormSection";
 
-function Education({ education, handleSave, useFormSection }) {
+
+function Education({ education, handleSave }) {
   const newSchool = {
     school: "",
     degree: "",
@@ -12,17 +13,21 @@ function Education({ education, handleSave, useFormSection }) {
     endDate: "",
   };
 
-  const [eduList, setEduList] = useState(education);
-  const [currentEducation, setCurrentEducation] = useState(newSchool);
-  const [status, setStatus] = useState({
-    show: eduList.length === 0 ? true : false,
-    update: false,
-  });
-
-  let content;
+  const {
+    items,
+    currentItem,
+    status,
+    handleChange,
+    handleAdd,
+    handleEdit,
+    handleUpdate,
+    handleNew,
+  } = useFormSection(handleSave,education, newSchool);
 
   
-  const listItems = eduList.map((item) => (
+  let content;
+
+  const listItems = items.map((item) => (
     <ListItem
       children={item.school}
       key={item.id}
@@ -30,42 +35,9 @@ function Education({ education, handleSave, useFormSection }) {
     />
   ));
 
-  function handleChange(e) {
-    const { name, value } = e.target;
-    const updated = { ...currentEducation, [name]: value };
-    setCurrentEducation(updated);
-  }
-
-  function handleNewSchool() {
-    const newItem = { id: crypto.randomUUID(), ...currentEducation };
-    const updatedList = [...eduList, newItem];
-    
-    setEduList(updatedList);
-    handleSave(updatedList);
-    setStatus((prev) => ({ ...prev, show: false }));
-  }
-
-  function handleAddSchool() {
-    setStatus((prev) => ({ ...prev, show: true }));
-    setCurrentEducation(newSchool);
-  }
-
-  function handleEdit(item) {
-    setCurrentEducation(item);
-    setStatus({ show: true, update: true });
-  }
-
-  function handleUpdate() {
-    const updated = eduList.map((item) =>
-      item.id === currentEducation.id ? currentEducation : item
-    );
-    setEduList(updated);
-    handleSave(updated);
-    setStatus({ show: false, update: false });
-  }
 
   if (!status.show) {
-    content = <Button text="Add More" handleClick={handleAddSchool} />;
+    content = <Button text="Add More" handleClick={handleAdd} />;
   } else {
     content = (
       <>
@@ -75,7 +47,7 @@ function Education({ education, handleSave, useFormSection }) {
             placeholder="University of California"
             id="school"
             onChange={handleChange}
-            value={currentEducation.school}
+            value={currentItem.school}
           />
         </div>
 
@@ -85,7 +57,7 @@ function Education({ education, handleSave, useFormSection }) {
             placeholder="Bsc Information"
             id="degree"
             onChange={handleChange}
-            value={currentEducation.degree}
+            value={currentItem.degree}
           />
         </div>
 
@@ -96,7 +68,7 @@ function Education({ education, handleSave, useFormSection }) {
             placeholder="01/09/1987"
             id="startDate"
             onChange={handleChange}
-            value={currentEducation.startDate}
+            value={currentItem.startDate}
           />
         </div>
 
@@ -107,15 +79,13 @@ function Education({ education, handleSave, useFormSection }) {
             placeholder="01/09/1991"
             id="endDate"
             onChange={handleChange}
-            value={currentEducation.endDate}
+            value={currentItem.endDate}
           />
         </div>
-
-        {/* <Button text="Save" id="educationBtn" handleClick={handleAddSchool} /> */}
         <SaveUpdateButton
           isUpdate={status.update}
           onUpdate={handleUpdate}
-          onSave={handleNewSchool}
+          onSave={handleNew}
           id="educationBtn"
         />
       </>
@@ -124,21 +94,10 @@ function Education({ education, handleSave, useFormSection }) {
 
   return (
     <div className="form--section education">
-      {eduList.length > 0 && <ItemList lists={listItems} />}
+      {items.length > 0 && <ItemList lists={listItems} />}
+     
       {content}
     </div>
-  );
-}
-
-function SchoolList({ lists }) {
-  return <ul>{lists}</ul>;
-}
-
-function SchoolListItem({ school, degree, startDate, endDate }) {
-  return (
-    <li>
-      {school}, {degree}
-    </li>
   );
 }
 

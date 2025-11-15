@@ -3,7 +3,7 @@ import Button from "../components/ui/Button";
 import { useState } from "react";
 import { ListItem, ItemList } from "../components/ListItems";
 import { SaveUpdateButton } from "../components/ui/Button";
-
+import useFormSection from "./useFormSection";
 
 // Separate every tool with a comma
 function Skills({ skills, handleSave }) {
@@ -11,55 +11,21 @@ function Skills({ skills, handleSave }) {
     name: "",
     tools: "",
   };
-  const [skillList, setSkillList] = useState(skills);
-  const [currentSkill, setCurrentSkill] = useState(obj);
-  const [status, setStatus] = useState({
-    show: skillList.length === 0 ? true : false,
-    update: false,
-  });
+  const {
+      items,
+      currentItem,
+      status,
+      handleChange,
+      handleAdd,
+      handleEdit,
+      handleUpdate,
+      handleNew,
+      
+    } = useFormSection(handleSave, skills, obj);
+  
   let content;
 
-  function handleChange(e) {
-    const { name, value } = e.target;
-    const updated = { ...currentSkill, [name]: value };
-    setCurrentSkill(updated);
-  }
-
-  function handleNewSkill() {
-    const newItem = { id: crypto.randomUUID(), ...currentSkill };
-    const updatedList = [...skillList, newItem];
-
-    setSkillList(updatedList);
-    handleSave(updatedList);
-    setStatus((prev) => ({
-      ...prev,
-      show: false,
-    }));
-  }
-
-  function handleAddNew() {
-    setStatus((prev) => ({
-      ...prev,
-      show: true,
-    }));
-    setCurrentSkill(obj);
-  }
-
-  function handleEdit(data) {
-    setCurrentSkill(data);
-    setStatus({ show: true, update: true });
-  }
-
-  function handleUpdate() {
-    const updated = skillList.map((item) =>
-      item.id === currentSkill.id ? currentSkill : item
-    );
-    setSkillList(updated);
-    handleSave(updated);
-    setStatus({ show: false, update: false });
-  }
-
-  const listItems = skillList.map((item) => (
+  const listItems = items.map((item) => (
     <ListItem
       children={item.name}
       key={item.id}
@@ -68,7 +34,7 @@ function Skills({ skills, handleSave }) {
   ));
 
   if (!status.show) {
-    content = <Button text="Add More" handleClick={handleAddNew} />;
+    content = <Button text="Add More" handleClick={handleAdd} />;
   } else {
     content = (
       <>
@@ -81,7 +47,7 @@ function Skills({ skills, handleSave }) {
             id="technical-skills"
             name="name"
             onChange={handleChange}
-            value={currentSkill.name}
+            value={currentItem.name}
           />
         </div>
 
@@ -92,13 +58,13 @@ function Skills({ skills, handleSave }) {
             id="technical-tools"
             name="tools"
             onChange={handleChange}
-            value={currentSkill.tools}
+            value={currentItem.tools}
           />
         </div>
         <SaveUpdateButton
           isUpdate={status.update}
           onUpdate={handleUpdate}
-          onSave={handleNewSkill}
+          onSave={handleNew}
           id="skill-btn"
         />
       </>
@@ -107,7 +73,7 @@ function Skills({ skills, handleSave }) {
 
   return (
     <div className="form--section skills">
-      {skillList.length > 0 && <ItemList lists={listItems} />}
+      {items.length > 0 && <ItemList lists={listItems} />}
       {content}
     </div>
   );

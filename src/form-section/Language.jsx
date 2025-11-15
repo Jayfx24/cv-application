@@ -3,6 +3,7 @@ import { SaveUpdateButton } from "../components/ui/Button";
 import Input from "../components/ui/Input";
 import Button from "../components/ui/Button";
 import { ListItem, ItemList } from "../components/ListItems";
+import useFormSection from "./useFormSection";
 
 function Language({ language, handleSave }) {
  
@@ -10,55 +11,22 @@ function Language({ language, handleSave }) {
     language: "",
     proficiency: "basic",
   };
-  const [languageList, setLanguageList] = useState(language);
-  const [currentLanguage, setCurrentLanguage] = useState(obj);
-  const [status, setStatus] = useState({
-    show: languageList.length === 0 ? true : false,
-    update: false,
-  });
+  const {
+      items,
+      currentItem,
+      status,
+      handleChange,
+      handleAdd,
+      handleEdit,
+      handleUpdate,
+      handleNew,
+    } = useFormSection(handleSave, language, obj);
+ 
   let content;
 
-  function handleChange(e) {
-    const { name, value } = e.target;
-    const updated = { ...currentLanguage, [name]: value };
-    setCurrentLanguage(updated);
-  }
 
-  function handleNewLanguage() {
-    const newItem = { id: crypto.randomUUID(), ...currentLanguage };
-    const updatedList = [...languageList, newItem];
 
-    setLanguageList(updatedList);
-    handleSave(updatedList);
-    setStatus((prev) => ({
-      ...prev,
-      show: false,
-    }));
-  }
-
-  function handleAddNew() {
-    setStatus((prev) => ({
-      ...prev,
-      show: true,
-    }));
-    setCurrentLanguage(obj);
-  }
-
-  function handleEdit(data) {
-    setCurrentLanguage(data);
-    setStatus({ show: true, update: true });
-  }
-
-  function handleUpdate() {
-    const updated = languageList.map((item) =>
-      item.id === currentLanguage.id ? currentLanguage : item
-    );
-    setLanguageList(updated);
-    handleSave(updated);
-    setStatus({ show: false, update: false });
-  }
-
-  const listItems = languageList.map((item) => (
+  const listItems = items.map((item) => (
     <ListItem
       children={item.language}
       key={item.id}
@@ -67,7 +35,7 @@ function Language({ language, handleSave }) {
   ));
 
   if (!status.show) {
-    content = <Button text="Add More" handleClick={handleAddNew} />;
+    content = <Button text="Add More" handleClick={handleAdd} />;
   } else {
     content = (
       <>
@@ -79,7 +47,7 @@ function Language({ language, handleSave }) {
             placeholder="Spanish"
             id="language"
             onChange={handleChange}
-            value={currentLanguage.language}
+            value={currentItem.language}
           />
         </div>
 
@@ -89,7 +57,7 @@ function Language({ language, handleSave }) {
             id="proficiency"
             name ="proficiency"
             onChange={handleChange}
-            value={currentLanguage.proficiency}
+            value={currentItem.proficiency}
           >
             <option value="basic">basic</option>
             <option value="intermediate">intermediate</option>
@@ -99,7 +67,7 @@ function Language({ language, handleSave }) {
         <SaveUpdateButton
           isUpdate={status.update}
           onUpdate={handleUpdate}
-          onSave={handleNewLanguage}
+          onSave={handleNew}
           id="language-btn"
         />
       </>
@@ -108,7 +76,7 @@ function Language({ language, handleSave }) {
 
   return (
     <div className="form--section languages">
-      {languageList.length > 0 && <ItemList lists={listItems} />}
+      {items.length > 0 && <ItemList lists={listItems} />}
       {content}
     </div>
   );

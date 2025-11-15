@@ -1,74 +1,44 @@
 import Input from "../components/ui/Input";
 import Button from "../components/ui/Button";
-import { useState } from "react";
 import { ListItem, ItemList } from "../components/ListItems";
 import { SaveUpdateButton } from "../components/ui/Button";
+import useFormSection from "./useFormSection";
 
 function WorkExperience({ work, handleSave }) {
-  const obj = {
+  const newWork = {
     company: "",
     position: "",
     startDate: "",
     endDate: "",
-    id: "",
     roles: ["", "", ""],
   };
-  const [workList, setWorkList] = useState(work);
-  const [currentWork, setCurrentWork] = useState(obj);
-  const [status, setStatus] = useState({
-    show: workList.length === 0 ? true : false,
-    update: false,
-  });
 
+  const {
+    items,
+    currentItem,
+    status,
+    handleChange,
+    handleAdd,
+    handleEdit,
+    handleUpdate,
+    handleNew,
+    setCurrentItem,
+  } = useFormSection(handleSave, work, newWork);
 
   let content;
 
-  function handleChange(e) {
-    const { name, value } = e.target;
-    const updated = { ...currentWork, [name]: value };
-    setCurrentWork(updated);
-  }
-
   function handleRoleChange(e, index) {
-    const { name, value } = e.target;
-    const updatedRoles = [...currentWork.roles];
+    const value = e.target.value;
+    const updatedRoles = [...currentItem.roles];
     updatedRoles[index] = value;
 
-    setCurrentWork({
-      ...currentWork,
+    setCurrentItem({
+      ...currentItem,
       roles: updatedRoles,
     });
   }
 
-  function handleNewWork() {
-    const newItem = { ...currentWork, id: crypto.randomUUID() };
-
-    const updatedList = [...workList, newItem];
-    setWorkList(updatedList);
-    handleSave(updatedList, );
-    setStatus((prev) => ({ ...prev, show: false }));
-  }
-
-  function handleAddWork() {
-    setStatus((prev) => ({ ...prev, show: true }));
-    setCurrentWork(obj);
-  }
-
-  function handleEdit(item) {
-    setCurrentWork(item);
-    setStatus({ show: true, update: true });
-  }
-
-  function handleUpdate() {
-    const updated = workList.map((item) =>
-      item.id === currentWork.id ? currentWork : item
-    );
-    setWorkList(updated);
-    handleSave(updated, );
-    setStatus({ show: false, update: false });
-  }
-
-  const listItems = workList.map((item) => (
+  const listItems = items.map((item) => (
     <ListItem
       children={item.company}
       key={item.id}
@@ -77,7 +47,7 @@ function WorkExperience({ work, handleSave }) {
   ));
 
   if (!status.show) {
-    content = <Button text="Add More" handleClick={handleAddWork} />;
+    content = <Button text="Add More" handleClick={handleAdd} />;
   } else {
     content = (
       <>
@@ -87,7 +57,7 @@ function WorkExperience({ work, handleSave }) {
             placeholder="Amazon"
             id="company"
             onChange={handleChange}
-            value={currentWork.company}
+            value={currentItem.company}
           />
         </div>
 
@@ -97,7 +67,7 @@ function WorkExperience({ work, handleSave }) {
             placeholder="Chief Information Officer"
             id="position"
             onChange={handleChange}
-            value={currentWork.position}
+            value={currentItem.position}
           />
         </div>
 
@@ -108,7 +78,7 @@ function WorkExperience({ work, handleSave }) {
             placeholder="01/09/1987"
             id="startDate"
             onChange={handleChange}
-            value={currentWork.startDate}
+            value={currentItem.startDate}
           />
 
           <div className="form-group">
@@ -118,7 +88,7 @@ function WorkExperience({ work, handleSave }) {
               placeholder="01/09/1991"
               id="endDate"
               onChange={handleChange}
-              value={currentWork.endDate}
+              value={currentItem.endDate}
             />
           </div>
 
@@ -126,7 +96,7 @@ function WorkExperience({ work, handleSave }) {
             <fieldset>
               <legend>Responsibilities</legend>
               <span></span>
-              {currentWork.roles.map((role, index) => (
+              {currentItem.roles.map((role, index) => (
                 <Input
                   key={index}
                   className="role-item"
@@ -138,15 +108,11 @@ function WorkExperience({ work, handleSave }) {
             </fieldset>
           </div>
         </div>
-        {/* <Button
-          text={status.update ? "Update" : "Save"}
-          id="workBtn"
-          handleClick={status.update ? handleUpdate : handleNewWork}
-        /> */}
+
         <SaveUpdateButton
           isUpdate={status.update}
           onUpdate={handleUpdate}
-          onSave={handleNewWork}
+          onSave={handleNew}
           id="workBtn"
         />
       </>
@@ -155,22 +121,10 @@ function WorkExperience({ work, handleSave }) {
 
   return (
     <div className="form--section work-experience">
-      {workList.length > 0 && <ItemList lists={listItems} />}
+      {items.length > 0 && <ItemList lists={listItems} />}
 
       {content}
     </div>
-  );
-}
-
-function WorkLists({ lists }) {
-  return <ul>{lists}</ul>;
-}
-
-function WorkListItem({ company, position, startDate, endDate, onClick }) {
-  return (
-    <li onClick={onClick}>
-      {company}, {position}
-    </li>
   );
 }
 
