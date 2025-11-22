@@ -172,6 +172,9 @@ function CVBuilder() {
     );
   }
 
+  const isNext = step < Object.keys(info).length - 1;
+  const isPrev = step >= 1;
+
   return (
     <Section className="wrapper">
       <div className="live-preview">
@@ -211,6 +214,20 @@ function CVBuilder() {
             handleSave={handleSave}
             currentCategory={currentCategory}
           />}
+
+           <div className="form--nav-btns">
+        {isPrev && (
+          <Button text="Prev" className="form-section-btn" handleClick={handlePrev} />
+        )}
+        {isNext && (
+          <Button
+            text="Next"
+            className="form-section-btn"
+            id="formSectionBtn"
+            handleClick={handleNext}
+          />
+        )}
+      </div>
         </Section>
         <Section className="display">
           {templateType === 1 ? (

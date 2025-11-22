@@ -1,4 +1,3 @@
-import Button from "../components/ui/Button";
 import Personal from "./Personal";
 import Education from "./Education";
 import WorkExperience from "./Work";
@@ -13,12 +12,12 @@ function Form({
   handleSave,
   currentCategory,
 }) {
-  
+  // if next func not needed - remove!!!
 
   const isNext = step < Object.keys(info).length - 1;
   const isPrev = step >= 1;
 
-  console.log(info[currentCategory]);
+  // console.log(info[currentCategory]);
   return (
     <form className="form">
       <div className="category">
@@ -40,7 +39,7 @@ function Form({
         <Language language={info.language} handleSave={handleSave} />
       )}
 
-      <div className="form--nav-btns">
+      {/* <div className="form--nav-btns">
         {isPrev && (
           <Button text="Prev" className="form-btn" handleClick={handlePrev} />
         )}
@@ -52,7 +51,7 @@ function Form({
             handleClick={handleNext}
           />
         )}
-      </div>
+      </div> */}
     </form>
   );
 }
