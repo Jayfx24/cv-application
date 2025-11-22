@@ -166,8 +166,36 @@
   border-radius: 4px;
 }
 
+/* choose template - customization */
+.customization{
+  border: var(--border);
+  display: grid;
+  gap: 1rem;
+  /* padding-inline: 2rem; */
+}
+.choose-template{
+  padding-inline: 1rem;
+  display: grid;
+  gap: 0.5rem;
+}
+
+.choose-template form{
+  padding-inline: 1rem;
+  padding-block-end: 3rem;
+}
+
+.choose-template h3{
+  font-weight: 400;
+}
+
+.style-group{
+  /* display: grid; */
+}
 
 
+input[name="template-style"]{
+  width: 1rem;
+}
 /* templates */
 
 .template {

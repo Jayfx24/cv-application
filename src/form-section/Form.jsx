@@ -1,4 +1,3 @@
-import { useState } from "react";
 import Button from "../components/ui/Button";
 import Personal from "./Personal";
 import Education from "./Education";

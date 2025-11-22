@@ -8,11 +8,11 @@ import LanguageIcon from "./assets/icons/language.svg?react";
 import emailIcon from "./assets/icons/email.svg?react";
 import telephoneIcon from "./assets/icons/telephone.svg?react";
 import locationIcon from "./assets/icons/location.svg?react";
+import styleIcon from "./assets/icons/brush.svg?react";
 import Section from "./components/ui/Section";
 import TemplateOne from "./templates/TemplateOne";
 import TemplateTwo from "./templates/TemplateTwo";
 import Button from "./components/ui/Button";
-
 
 const navIcons = [
   { icon: ProfileIcon, name: "Personal" },
@@ -20,6 +20,7 @@ const navIcons = [
   { icon: WorkIcon, name: "Work" },
   { icon: SkillsIcon, name: "Skills" },
   { icon: LanguageIcon, name: "Language" },
+  { icon: styleIcon, name: "style" },
 ];
 
 const templateIcon = {
@@ -103,7 +104,7 @@ const sample = {
 };
 
 function CVBuilder() {
-  const [step, SetStep] = useState(0);
+  const [step, setStep] = useState(0);
   const [info, setInfo] = useState({
     profile: {},
     education: [],
@@ -111,12 +112,13 @@ function CVBuilder() {
     skills: [],
     language: [],
   });
-  let valid = true;
-  const handleNext = () => SetStep(step + 1);
-  const handlePrev = () => SetStep(step - 1);
+  const [templateType, setTemplateType] = useState(1);
+
+  const handleNext = () => setStep(step + 1);
+  const handlePrev = () => setStep(step - 1);
 
   const categories = ["profile", "education", "work", "skills", "language"];
-  const currentCategory = categories[step];
+  const currentCategory = categories[step] ?? "";
 
   function handleSave(items, category = currentCategory) {
     if (!(category in info)) return;
@@ -124,13 +126,50 @@ function CVBuilder() {
   }
 
   function handleJump(n) {
-    SetStep(n);
+    setStep(n);
   }
 
   function handleLivePreview(e) {
     const target = e.target;
     const template = document.querySelector(".template");
     template.classList.toggle("hide");
+  }
+
+  function handleCustomize(n) {
+    setStep(999);
+  }
+
+  function Customize() {
+    return (
+      <div className="customization">
+        <h2>Customize</h2>
+        <div className="choose-template">
+          <h3>Choose Template</h3>
+          <form action="">
+            <div className="style-group row">
+              <input
+                type="radio"
+                name="template-style"
+                id="template-one-style"
+                onChange={() => setTemplateType(1)}
+                checked={templateType === 1}
+              />
+              <label htmlFor="template-one-style"> Template One</label>
+            </div>
+            <div className="style-group row">
+              <input
+                type="radio"
+                name="template-style"
+                id="template-two-style"
+                onChange={() => setTemplateType(2)}
+                checked={templateType === 2}
+              />
+              <label htmlFor="template-two-style"> Template Two</label>
+            </div>
+          </form>
+        </div>
+      </div>
+    );
   }
 
   return (
@@ -154,26 +193,31 @@ function CVBuilder() {
                     <Icon
                       className="icon"
                       alt={name + " icon"}
-                      onClick={() => handleJump(i)}
+                      onClick={() =>
+                        name === "style" ? handleCustomize() : handleJump(i)
+                      }
                     />
                   </li>
                 );
               })}
             </ul>
           </div>
-          <Form
+          {step === 999 && <Customize />}
+          {step !== 999 &&<Form
             info={info}
             handleNext={handleNext}
             handlePrev={handlePrev}
             step={step}
             handleSave={handleSave}
             currentCategory={currentCategory}
-           
-          />
+          />}
         </Section>
         <Section className="display">
-          {/* <TemplateOne data={sample} icons={templateIcon} /> */}
-          {/* <TemplateTwo data={sample} icons={templateIcon} /> */}
+          {templateType === 1 ? (
+            <TemplateOne data={sample} icons={templateIcon} />
+          ) : (
+            <TemplateTwo data={sample} icons={templateIcon} />
+          )}
         </Section>
       </div>
     </Section>
@@ -188,7 +232,5 @@ const sectionsObj = {
     endDate: "",
   },
 };
-
-
 
 export default CVBuilder;
