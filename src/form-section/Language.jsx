@@ -15,6 +15,7 @@ function Language({ language, handleSave }) {
       items,
       currentItem,
       status,
+      error,
       handleChange,
       handleAdd,
       handleEdit,
@@ -56,12 +57,13 @@ function Language({ language, handleSave }) {
         {/* <h3>Technical Skill</h3> */}
 
         <div className="form-group">
-          <label htmlFor="language"> Language </label>
+          <label htmlFor="language"> Language  {error.language && <span className="err-span">* Required</span>}</label>
           <Input
             placeholder="Spanish"
             id="language"
             onChange={handleChange}
             value={currentItem.language}
+             className={error.language ? "err-input" : ""}
           />
         </div>
 

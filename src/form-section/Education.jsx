@@ -17,6 +17,7 @@ function Education({ education, handleSave }) {
     items,
     currentItem,
     status,
+    error,
     handleChange,
     handleAdd,
     handleEdit,
@@ -57,44 +58,48 @@ function Education({ education, handleSave }) {
     content = (
       <>
         <div className="form-group">
-          <label htmlFor="school"> School Name </label>
+          <label htmlFor="school"> School Name  {error.school && <span className="err-span">* Required</span>} </label>
           <Input
             placeholder="University of California"
             id="school"
             onChange={handleChange}
             value={currentItem.school}
+             className={error.school ? "err-input" : ""}
           />
         </div>
 
         <div className="form-group">
-          <label htmlFor="degree"> Degree </label>
+          <label htmlFor="degree"> Degree   {error.degree && <span className="err-span">* Required</span>}</label>
           <Input
             placeholder="Bsc Information"
             id="degree"
             onChange={handleChange}
             value={currentItem.degree}
+             className={error.degree ? "err-input" : ""}
           />
         </div>
 
         <div className="form-group">
-          <label htmlFor="startDate"> Start Date </label>
+          <label htmlFor="startDate"> Start Date   {error.startDate && <span className="err-span">* Required</span>}</label>
           <Input
             type="Date"
             placeholder="01/09/1987"
             id="startDate"
             onChange={handleChange}
             value={currentItem.startDate}
+             className={error.startDate ? "err-input" : ""}
           />
         </div>
 
         <div className="form-group">
-          <label htmlFor="endDate"> End Date </label>
+          <label htmlFor="endDate"> End Date  {error.endDate && <span className="err-span">* Required</span>} </label>
           <Input
             type="Date"
             placeholder="01/09/1991"
             id="endDate"
             onChange={handleChange}
             value={currentItem.endDate}
+             className={error.endDate ? "err-input" : ""}
           />
         </div>
         <SaveUpdateButton

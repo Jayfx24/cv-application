@@ -10,3 +10,12 @@ export function ListItem({ children, onClick, className }) {
     </li>
   );
 }
+
+function ListItemWithDelete({ children, onClick, className }){
+   return (
+    <li className={className} onClick={onClick}>
+      {children}
+      
+    </li>
+  );
+}

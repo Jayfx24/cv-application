@@ -17,6 +17,7 @@ function WorkExperience({ work, handleSave }) {
     items,
     currentItem,
     status,
+    error,
     handleChange,
     handleAdd,
     handleEdit,
@@ -66,50 +67,77 @@ function WorkExperience({ work, handleSave }) {
     content = (
       <>
         <div className="form-group">
-          <label htmlFor="company"> Company Name </label>
+          <label htmlFor="company">
+            {" "}
+            Company Name
+            {error.company && <span className="err-span">* Required</span>}
+          </label>
           <Input
             placeholder="Amazon"
             id="company"
             onChange={handleChange}
             value={currentItem.company}
+            className={error.company ? "err-input" : ""}
           />
         </div>
 
         <div className="form-group">
-          <label htmlFor="position"> Position </label>
+          <label htmlFor="position">
+            {" "}
+            Position
+            {error.position && (
+              <span className="err-span">* Required</span>
+            )}{" "}
+          </label>
           <Input
             placeholder="Chief Information Officer"
             id="position"
             onChange={handleChange}
             value={currentItem.position}
+            className={error.position ? "err-input" : ""}
           />
         </div>
 
         <div className="form-group">
-          <label htmlFor="startDate"> Start Date </label>
+          <label htmlFor="startDate">
+            {" "}
+            Start Date{" "}
+            {error.startDate && (
+              <span className="err-span">* Required</span>
+            )}{" "}
+          </label>
+
           <Input
             type="Date"
             placeholder="01/09/1987"
             id="startDate"
             onChange={handleChange}
             value={currentItem.startDate}
+            className={error.startDate ? "err-input" : ""}
           />
 
           <div className="form-group">
-            <label htmlFor="endDate"> End Date </label>
+            <label htmlFor="endDate">
+              {" "}
+              End Date{" "}
+              {error.endDate && (
+                <span className="err-span">* Required</span>
+              )}{" "}
+            </label>
             <Input
               type="Date"
               placeholder="01/09/1991"
               id="endDate"
               onChange={handleChange}
               value={currentItem.endDate}
+              className={error.endDate ? "err-input" : ""}
             />
           </div>
 
           <div className="roles">
             <fieldset>
               <legend>Responsibilities</legend>
-              <span></span>
+              {error.roles && <span className="err-span">Enter at least 1 role description</span>}
               {currentItem.roles.map((role, index) => (
                 <Input
                   key={index}
@@ -135,16 +163,15 @@ function WorkExperience({ work, handleSave }) {
 
   return (
     <div className="form--section work-experience">
-      {items.length > 0 && <ItemList lists={listItems}  className="form-section-items work-items"/>}
+      {items.length > 0 && (
+        <ItemList lists={listItems} className="form-section-items work-items" />
+      )}
 
       {content}
     </div>
   );
 }
 
-function validate (currentItem){
-
-
-}
+function validate(currentItem) {}
 
 export default WorkExperience;

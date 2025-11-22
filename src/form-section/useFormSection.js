@@ -6,6 +6,7 @@ export default function useFormSection(handleSave, categoryItems, newObj) {
     show: items.length === 0 ? true : false,
     update: false,
   });
+  const [error, setError] = useState({});
 
   function handleChange(e) {
     const { name, value } = e.target;
@@ -14,6 +15,9 @@ export default function useFormSection(handleSave, categoryItems, newObj) {
   }
 
   function handleNew() {
+    // check if all required field are filled before saving else prompt/highlight need fields
+   
+    if (checkErrors()) return;
     const newItem = { id: crypto.randomUUID(), ...currentItem };
     const updatedList = [...items, newItem];
 
@@ -32,6 +36,7 @@ export default function useFormSection(handleSave, categoryItems, newObj) {
   }
 
   function handleUpdate() {
+    if (checkErrors()) return;
     const updated = items.map((item) =>
       item.id === currentItem.id ? currentItem : item
     );
@@ -44,12 +49,30 @@ export default function useFormSection(handleSave, categoryItems, newObj) {
     const updated = items.filter((item) => item.id !== deleteItem.id);
     setItems(updated);
     handleSave(updated);
-    setCurrentItem(newObj)
+    setCurrentItem(newObj);
     setStatus({
       show: items.length < 1 ? true : false,
       update: false,
     });
-    
+  }
+
+  function checkErrors() {
+    let errors = {};
+
+    Object.keys(currentItem).forEach((field) => {
+      const val = currentItem[field];
+      if (
+        val === "" ||
+        (Array.isArray(val) && val.every((item) => item === ""))
+      ) {
+        errors[field] = true;
+        return;
+      }
+    });
+
+    setError(errors);
+
+    return Object.keys(errors).length > 0 ? true : false;
   }
 
   return {
@@ -63,5 +86,6 @@ export default function useFormSection(handleSave, categoryItems, newObj) {
     handleNew,
     setCurrentItem,
     handleDelete,
+    error,
   };
 }

@@ -15,6 +15,7 @@ function Skills({ skills, handleSave }) {
       items,
       currentItem,
       status,
+      error,
       handleChange,
       handleAdd,
       handleEdit,
@@ -55,24 +56,26 @@ function Skills({ skills, handleSave }) {
         <h3>Technical Skill</h3>
 
         <div className="form-group">
-          <label htmlFor="technical-skills"> Technical Skill </label>
+          <label htmlFor="technical-skills"> Technical Skill  {error.name && <span className="err-span">* Required</span>}</label>
           <Input
             placeholder="Developer"
             id="technical-skills"
             name="name"
             onChange={handleChange}
             value={currentItem.name}
+             className={error.name ? "err-input" : ""}
           />
         </div>
 
         <div className="form-group">
-          <label htmlFor="technical-tools"> Tools </label>
+          <label htmlFor="technical-tools"> Tools {error.tools && <span className="err-span">* Required</span>} </label>
           <Input
             placeholder="Vim, Git"
             id="technical-tools"
             name="tools"
             onChange={handleChange}
             value={currentItem.tools}
+             className={error.tools ? "err-input" : ""}
           />
         </div>
         <SaveUpdateButton
