@@ -20,8 +20,6 @@
   width: 100%;
   max-width: 1440px;
   min-height: 100vh;
-
-
   border: var(--border);
   padding: 2rem;
   margin-inline: auto;
@@ -33,10 +31,14 @@
   gap: 2rem;
 
 }
-
+.show-view{
+  display: none;
+}
 .live-preview {
   display: flex;
   width: 100%;
+  /* display: none; */
+  justify-content: flex-end;
 }
 
 .live-preview-btn {
@@ -56,10 +58,10 @@
 
 }
 
-.form-section:has(+ .display .template.hide) {
+/* .form-section:has(+ .display .template.hide) {
   max-width: 700px;
   margin-inline: auto;
-}
+} */
 
 .icon-tray {
   border: var(--border);
@@ -131,6 +133,10 @@
 
 }
 
+.form-section h2{
+  font-weight: 100 ;
+}
+
 .profile {
   grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
 }
@@ -200,6 +206,7 @@ input[name="template-style"]{
 
 .template {
   /* width: 800px; */
+  border: var(--border);
   padding: clamp(1.5rem, 2.5vw, 2.5rem);
   width: 100%;
   /* transform-origin: top left;
@@ -312,14 +319,17 @@ input[name="template-style"]{
 
 
 
-.template--two>div {
-  padding-top: 1.5rem;
+.template--two{
+  /* padding-top: 1.5rem; */
+  display: grid;
+  gap: 1rem;
 }
 
 .template--two>div:not(.template--two-heading) {
   display: grid;
   grid-template-columns: 200px 1fr;
   gap: 0.5rem;
+  
 }
 
 .template--two-heading {
@@ -329,6 +339,7 @@ input[name="template-style"]{
   gap: 1rem;
   flex-wrap: wrap;
   line-height: 1;
+  margin-block-end: 1rem;
 
 }
 
@@ -360,11 +371,27 @@ input[name="template-style"]{
 }
 
 .hide {
-
   translate: 100% 0;
   opacity: 0;
   padding: 0;
   width: 0em;
+}
+
+@media (max-width:1024px) {
+
+.template-wrapper{
+  /* display: none; */
+}
+.show-view{
+  display: block;
+}
+
+.form-interface{
+  flex-direction: column;
+  align-items: center;
+
+}
+
 }
 
 
@@ -401,3 +428,7 @@ input[name="template-style"]{
 .err-input{
   border: 3px solid red;
 }
+
+/* .show{
+  display: block;
+} */

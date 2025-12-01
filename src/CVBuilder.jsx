@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useState, useEffect } from "react";
 import Form from "./form-section/Form";
 import ProfileIcon from "./assets/icons/profile.svg?react";
 import EducationIcon from "./assets/icons/Education.svg?react";
@@ -114,11 +114,32 @@ function CVBuilder() {
   });
   const [templateType, setTemplateType] = useState(1);
 
+  const [view, setView] = useState({
+    template: false,
+    form: true,
+  });
+
   const handleNext = () => setStep(step + 1);
   const handlePrev = () => setStep(step - 1);
 
   const categories = ["profile", "education", "work", "skills", "language"];
   const currentCategory = categories[step] ?? "";
+
+  useEffect(() => {
+    const view = window.matchMedia("(max-width: 1024px)");
+
+    function handleView(e) {
+      if (!e.matches) {
+        setView(() => ({ form: true, template: true }));
+        return;
+      }
+      setView((prev) => ({ ...prev, template: !e.matches }));
+    }
+    handleView(view);
+    view.addEventListener("change", handleView);
+
+    return () => view.removeEventListener("change", handleView);
+  }, []);
 
   function handleSave(items, category = currentCategory) {
     if (!(category in info)) return;
@@ -130,12 +151,14 @@ function CVBuilder() {
   }
 
   function handleLivePreview(e) {
-    const target = e.target;
-    const template = document.querySelector(".template");
-    template.classList.toggle("hide");
+    setHidden((prev) => ({ ...prev, template: !prev.template }));
   }
 
-  function handleCustomize(n) {
+  function handleViewChange() {
+    setView((prev) => ({ form: prev.template, template: prev.form }));
+  }
+
+  function handleCustomize() {
     setStep(999);
   }
 
@@ -179,63 +202,80 @@ function CVBuilder() {
     <Section className="wrapper">
       <div className="live-preview">
         <Button
+          className="show-view"
+          text={view.template ? "< Back to editor" : "Show live preview"} // state for handling current view
+          handleClick={handleViewChange}
+        />
+        {/* <Button
           className="live-preview-btn"
           text={"Live Preview"}
           handleClick={handleLivePreview}
-        />
+        /> */}
       </div>
 
       <div className="form-interface">
-        <Section className="form-section">
-          <div className="icon-tray">
-            <ul className="nav-icons">
-              {navIcons.map((icon, i) => {
-                const { icon: Icon, name } = icon;
-                return (
-                  <li className="nav-icon" key={i}>
-                    <Icon
-                      className="icon"
-                      alt={name + " icon"}
-                      onClick={() =>
-                        name === "style" ? handleCustomize() : handleJump(i)
-                      }
-                    />
-                  </li>
-                );
-              })}
-            </ul>
-          </div>
-          {step === 999 && <Customize />}
-          {step !== 999 &&<Form
-            info={info}
-            handleNext={handleNext}
-            handlePrev={handlePrev}
-            step={step}
-            handleSave={handleSave}
-            currentCategory={currentCategory}
-          />}
+        {view.form && (
+          <Section className="form-section">
+            <div className="icon-tray">
+              <ul className="nav-icons">
+                {navIcons.map((icon, i) => {
+                  const { icon: Icon, name } = icon;
+                  return (
+                    <li className="nav-icon" key={i}>
+                      <Icon
+                        className="icon"
+                        alt={name + " icon"}
+                        onClick={() =>
+                          name === "style" ? handleCustomize() : handleJump(i)
+                        }
+                      />
+                    </li>
+                  );
+                })}
+              </ul>
+            </div>
+            {step === 999 && <Customize />}
+            {step !== 999 && (
+              <Form
+                info={info}
+                handleNext={handleNext}
+                handlePrev={handlePrev}
+                step={step}
+                handleSave={handleSave}
+                currentCategory={currentCategory}
+              />
+            )}
 
-           <div className="form--nav-btns">
-        {isPrev && (
-          <Button text="Prev" className="form-section-btn" handleClick={handlePrev} />
+            <div className="form--nav-btns">
+              {isPrev && (
+                <Button
+                  text="Prev"
+                  className="form-section-btn"
+                  handleClick={handlePrev}
+                />
+              )}
+              {isNext && (
+                <Button
+                  text="Next"
+                  className="form-section-btn"
+                  id="formSectionBtn"
+                  handleClick={handleNext}
+                />
+              )}
+            </div>
+          </Section>
         )}
-        {isNext && (
-          <Button
-            text="Next"
-            className="form-section-btn"
-            id="formSectionBtn"
-            handleClick={handleNext}
-          />
+        {view.template && (
+          <Section className="display">
+            <div className="template-wrapper">
+              {templateType === 1 ? (
+                <TemplateOne data={sample} icons={templateIcon} />
+              ) : (
+                <TemplateTwo data={sample} icons={templateIcon} />
+              )}
+            </div>
+          </Section>
         )}
-      </div>
-        </Section>
-        <Section className="display">
-          {templateType === 1 ? (
-            <TemplateOne data={sample} icons={templateIcon} />
-          ) : (
-            <TemplateTwo data={sample} icons={templateIcon} />
-          )}
-        </Section>
       </div>
     </Section>
   );
