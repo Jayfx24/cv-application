@@ -200,6 +200,9 @@ function CVBuilder() {
 
   return (
     <Section className="wrapper">
+      <div className="logo">
+        <span>CV BUILDER</span>
+      </div>
       <div className="live-preview">
         <Button
           className="show-view"
@@ -221,13 +224,14 @@ function CVBuilder() {
                 {navIcons.map((icon, i) => {
                   const { icon: Icon, name } = icon;
                   return (
-                    <li className="nav-icon" key={i}>
+                    <li className="nav-icon" key={i}
+                    onClick={() =>
+                          name === "style" ? handleCustomize() : handleJump(i)
+                        }>
                       <Icon
                         className="icon"
                         alt={name + " icon"}
-                        onClick={() =>
-                          name === "style" ? handleCustomize() : handleJump(i)
-                        }
+                        
                       />
                     </li>
                   );
@@ -250,14 +254,14 @@ function CVBuilder() {
               {isPrev && (
                 <Button
                   text="Prev"
-                  className="form-section-btn"
+                  className="form-section-btn form-section-btn--prev"
                   handleClick={handlePrev}
                 />
               )}
               {isNext && (
                 <Button
                   text="Next"
-                  className="form-section-btn"
+                  className="form-section-btn--next form-section-btn"
                   id="formSectionBtn"
                   handleClick={handleNext}
                 />
