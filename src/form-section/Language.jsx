@@ -91,7 +91,7 @@ function Language({ language, handleSave }) {
   }
 
   return (
-    <div className="form--section languages">
+    <div className="form-section languages">
       {items.length > 0 && <ItemList lists={listItems} className="form-section-items language-items" />}
       {content}
     </div>

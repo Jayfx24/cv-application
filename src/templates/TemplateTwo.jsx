@@ -35,7 +35,7 @@ export default function TemplateTwo({ data }) {
 
       {work && (
         <div className="template--two-work">
-          <h3>WORK EXPERIENCE</h3>
+          <h3>PROFESSIONAL EXPERIENCE</h3>
           <div className="hr-wrapper">
             <ItemList className="work-list main-list">
               {work.map((exp) => {
@@ -46,7 +46,7 @@ export default function TemplateTwo({ data }) {
                   <ListItem className="work-item " key={exp.id}>
                     <div className="work-heading">
                       <div className="work-title">
-                        <h4>{exp.company + " |" + start + " - " + end}  </h4>
+                        <h4>{exp.company + " | " + start + " - " + end}  </h4>
                         <h5>{exp.position}</h5>
                       </div>
                       {/* <p className="work-period">

@@ -200,10 +200,11 @@ function CVBuilder() {
 
   return (
     <Section className="wrapper">
-      <div className="logo">
-        <span>CV BUILDER</span>
-      </div>
-      <div className="live-preview">
+      <div className="header">
+        <div className="logo">
+          <span>CV BUILDER</span>
+        </div>
+
         <Button
           className="show-view"
           text={view.template ? "< Back to editor" : "Show live preview"} // state for handling current view
@@ -218,21 +219,20 @@ function CVBuilder() {
 
       <div className="form-interface">
         {view.form && (
-          <Section className="form-section">
+          <Section className="form-sections">
             <div className="icon-tray">
               <ul className="nav-icons">
                 {navIcons.map((icon, i) => {
                   const { icon: Icon, name } = icon;
                   return (
-                    <li className="nav-icon" key={i}
-                    onClick={() =>
-                          name === "style" ? handleCustomize() : handleJump(i)
-                        }>
-                      <Icon
-                        className="icon"
-                        alt={name + " icon"}
-                        
-                      />
+                    <li
+                      className="nav-icon"
+                      key={i}
+                      onClick={() =>
+                        name === "style" ? handleCustomize() : handleJump(i)
+                      }
+                    >
+                      <Icon className="icon" alt={name + " icon"} />
                     </li>
                   );
                 })}
@@ -250,7 +250,7 @@ function CVBuilder() {
               />
             )}
 
-            <div className="form--nav-btns">
+            <div className="form-nav-btns">
               {isPrev && (
                 <Button
                   text="Prev"

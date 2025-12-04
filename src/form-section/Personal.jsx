@@ -24,7 +24,7 @@ function Personal({ profileData, handleSave }) {
   }
 
   return (
-    <div className="form--section profile">
+    <div className="form-section profile">
       {" "}
       <div className="form-group profile--job-title">
         <label htmlFor="jobTitle">Job Title <span className="input-error"></span></label>

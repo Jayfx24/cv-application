@@ -54,11 +54,11 @@ h1 {
 input,
 button,
 select {
-  padding: 0.7em 0.8em;
+  padding: 0.8em 0.7em;
   border-radius: 4px;
   cursor: pointer;
   font: inherit;
-  
+
   /* transition: border .25s ease-in-out; */
 }
 
@@ -66,12 +66,14 @@ select {
 button {
   border-radius: 8px;
   border: 1px solid transparent;
-    font-family: inherit;
-      font-weight: 600;
+  font-family: inherit;
+  font-weight: 600;
+  padding: 1em;
+
 }
 
 button:hover {
-  border-color: #646cff;
+  border-color: inherit;
 }
 
 button:focus,
@@ -98,8 +100,19 @@ select {
   outline: 1px solid transparent;
   border: 1px solid hsl(0, 0%, 50%);
   color: inherit;
+  background-color: inherit;
 }
 
+select {
+  text-transform: capitalize;
+  -webkit-appearance: none;
+  appearance: none;
+  -moz-appearance: none;
+  background-image: url('https://www.svgrepo.com/show/80156/down-arrow.svg');
+  background-repeat: no-repeat;
+  background-size: 12px;
+  background-position: calc(100% - 16px);
+}
 
 ul {
   list-style: none;
@@ -139,7 +152,8 @@ legend {
   padding-inline-end: 1rem;
 }
 
-input:active,input:focus{
+input:active,
+input:focus {
   border: 1px solid blue;
 }
 
