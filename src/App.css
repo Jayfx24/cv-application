@@ -109,11 +109,7 @@
 
   --border: 1px solid black;
   --spacing-2: 2rem;
-  --h1: 2rem;
-  --h2: 1.5rem;
-  --h3: 1.3rem;
-  --h4: 1rem;
-  /*  */
+
   --primary-clr: #FFFFFF;
   --secondary-clr: #0C2B4E;
   --accent-clr: var(--space-indigo);
@@ -134,12 +130,15 @@
   --t-two-body: "DM sans", system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, 'Open Sans', 'Helvetica Neue', sans-serif;
   --t-two-heading: "Neue Machina";
   --t-two-h3: "Arimo", system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, 'Open Sans', 'Helvetica Neue', sans-serif;
+
+  --t-name: 2rem;
+  --t-job: 1.5rem;
+  --t-subheading: 1.3rem;
+  --t-h4: 1rem;
+  
+
+
 }
-
-
-
-
-#root {}
 
 .wrapper {
   width: 100%;
@@ -272,7 +271,6 @@
 
 .form-section-btn:focus,
 .form-section-btn:focus-within,
-.form-section-btn:active,
 .form-section-btn:hover {
   background-color: transparent;
   color: var(--prussian-blue);
@@ -374,12 +372,17 @@
 
 /* .display */
 .display {
+  position: relative;
   width: 800px;
   flex-shrink: 0;
 
 }
 
 /* templates */
+.template-wrapper {
+  position: relative;
+  /* transition: transform 500ms ease-in-out; */
+}
 
 .template {
   padding: clamp(2.5rem, 5vw, 5rem) clamp(2rem, 3.5vw, 3.5rem);
@@ -388,13 +391,13 @@
 }
 
 .template .name {
-  font-size: var(--h1);
+  font-size: var(--t-name);
   text-transform: uppercase;
   font-weight: 700;
 }
 
 .template .job-title {
-  font-size: var(--h2);
+  font-size: var(--t-job);
   font-weight: 400;
   text-transform: uppercase;
 
@@ -404,7 +407,7 @@
 .template--one h5,
 .template--one .work-period {
   font-family: var(--t-one-h4-h5);
-  font-size: var(--h4)
+  font-size: var(--t-h4)
 }
 
 .template h4,
@@ -425,7 +428,7 @@
 
 .main-list {
   display: grid;
-  gap: 1rem;
+  gap: 0.5cm;
   position: relative;
   list-style: square;
   padding-inline-start: 1rem;
@@ -454,7 +457,7 @@
 }
 
 .template--one-heading {
-  --h1: 2.5rem;
+  --t-name: 2.5rem;
   --border: 2px solid;
   border-block-end: var(--border);
   display: grid;
@@ -479,7 +482,7 @@
 
 .template--one h3 {
   font-family: var(--t-one-heading);
-  font-size: var(--h3);
+  font-size: var(--t-subheading);
   border-block-end: var(--border);
   margin-block-end: .5rem;
   letter-spacing: 3px;
@@ -577,10 +580,14 @@
 }
 
 .hide {
-  translate: 100% 0;
+  position: absolute;
   opacity: 0;
-  padding: 0;
-  width: 0em;
+  visibility: none;
+  pointer-events: none;
+}
+
+.display:has(.hide) {
+  overflow: hidden;
 }
 
 .logo {
@@ -626,6 +633,7 @@
 
 
 @media print {
+
   .wrapper {
     width: 100%;
     padding: 0;
@@ -633,10 +641,40 @@
 
   .header,
   .form-sections {
-    /* display: none; */
+    display: none;
   }
 
+  .hide {
+    position: relative;
+    opacity: 1;
 
+  }
+
+  .template--one {
+    --t-name: 27pt;
+    --t-job: 14.4pt;
+    --t-subheading: 14pt;
+    --t-body: 10pt;
+    --t-h4: 11pt;
+
+    padding: 2.5cm 1cm 2.5cm 1cm;
+
+
+  }
+
+  .template--two {
+    --t-name: 23pt;
+    --t-job: 16pt;
+    --t-subheading: 10pt;
+    --t-body: 10pt;
+    --border: 1px solid #163853;
+    padding: 1.7cm 1.6cm 1.7cm 1.2cm;
+
+
+    .contact-list{
+      margin-block-end: 0.7cm;
+    }
+  }
 
 
   @page {

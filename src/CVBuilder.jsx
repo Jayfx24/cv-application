@@ -269,17 +269,16 @@ function CVBuilder() {
             </div>
           </Section>
         )}
-        {view.template && (
-          <Section className="display">
-            <div className="template-wrapper">
-              {templateType === 1 ? (
-                <TemplateOne data={sample} icons={templateIcon} />
-              ) : (
-                <TemplateTwo data={sample} icons={templateIcon} />
-              )}
-            </div>
-          </Section>
-        )}
+
+        <Section className= "display">
+          <div className={view.template ? "template-wrapper" : "template-wrapper hide"}>
+            {templateType === 1 ? (
+              <TemplateOne data={sample} icons={templateIcon} />
+            ) : (
+              <TemplateTwo data={sample} icons={templateIcon} />
+            )}
+          </div>
+        </Section>
       </div>
     </Section>
   );
