@@ -267,6 +267,7 @@
   display: flex;
   justify-content: space-between;
   gap: 5rem;
+
 }
 
 .form-section-btn {
@@ -275,6 +276,8 @@
   color: var(--primary-clr);
   border: 1px solid var(--prussian-blue);
   flex: 1;
+  
+
   transition: transform 300ms ease-in-out;
 
 }
@@ -292,6 +295,7 @@
   color: var(--prussian-blue);
   border-color: var(--prussian-blue);
   transform: translateY(-4px);
+
   box-shadow: rgba(0, 0, 0, 0.09) 0px 2px 1px, rgba(0, 0, 0, 0.09) 0px 4px 2px,
     rgba(0, 0, 0, 0.09) 0px 8px 4px,
     rgba(0, 0, 0, 0.09) 0px 16px 8px,
@@ -320,7 +324,7 @@
 
 }
 
-.active-section{
+.active-section {
   transform: translateX(0%);
 
 }
@@ -343,14 +347,12 @@
 
 .save-update-btn {
   margin-block-start: 1em;
-  min-width: 100px;
+  min-width: 150px;
   margin-inline-start: auto;
-  /* background-color: blueviolet;
-  background-color: hsla(221, 51%, 16%, .9);
-  color: white; */
+  
 }
 
-.show-list{
+.show-list {
   margin-inline-start: auto;
   background: none;
   font-weight: 400;
@@ -361,11 +363,12 @@
 
 }
 
-.show-list:hover{
+.show-list:hover {
   padding: 0;
   border: none;
   color: blue;
 }
+
 .form-section-items {
   display: grid;
   grid-template-columns: repeat(2, 1fr);
@@ -376,17 +379,38 @@
   display: flex;
   justify-content: space-between;
   align-items: center;
-  padding: 0.25em 0.5em;
-  border: var(--border);
+  padding: 1em;
+  /* border: var(--border); */
   margin-bottom: 1em;
   border-radius: 8px;
+  box-shadow: var(--box-shadow);
+  cursor: pointer;
+  transition: transform 250ms ease-in-out;
+}
+
+.form-section-item:hover{
+transform: translateY(-5%);
+
 }
 
 .form-section-item-delete {
   padding: 0.5em 1em;
-  border-radius: 4px;
+  border-radius: 0;
+  background: none;
+  padding: 0;
+  color: red;
+  border: none;
+  border-block-end: 1px solid transparent;
+
 }
-.form-group label{
+
+.form-section-item-delete:hover {
+  border-block-end: 1px solid;
+
+  padding: 0;
+}
+
+.form-group label {
   display: flex;
   justify-content: space-between;
   align-items: end;
@@ -398,21 +422,28 @@
   /* border: 1px solid red; */
 }
 
-.err-span{
+.err-span {
   font-weight: 100;
   color: red;
   font-size: 0.8em;
   letter-spacing: 1px;
 }
 
-.tap-to-edit{
+.tap-to-edit {
   display: inline-block;
   font-size: 0.9em;
   /* font-style: italic; */
   opacity: .5;
   margin-block-end: .5em;
- 
 
+
+}
+
+.add-more{
+ padding: 1em 2em;
+  margin-inline-start: auto;
+  background-color: var(--prussian-blue);
+  color: white;
 }
 
 /* choose template - customization */
@@ -763,4 +794,3 @@
 /* .show{
   display: block;
 } */
-

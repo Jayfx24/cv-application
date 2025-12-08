@@ -48,7 +48,7 @@ function Language({ language, handleSave }) {
   ));
 
   if (!status.show) {
-    content = <Button text="Add More" handleClick={handleAdd} />;
+    content = <Button className="add-more" text="Add More" handleClick={handleAdd} />;
   } else {
     content = (
       <>
