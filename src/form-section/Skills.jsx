@@ -22,6 +22,7 @@ function Skills({ skills, handleSave }) {
     handleUpdate,
     handleNew,
     handleDelete,
+    handleShowList,
   } = useFormSection(handleSave, skills, obj);
 
   let content;
@@ -98,7 +99,18 @@ function Skills({ skills, handleSave }) {
 
   return (
     <div className="form-section skills">
-      {items.length > 0 && <DisplayList itemList={listItems} />} {content}
+      {items.length > 0 ? (
+        !status.show ? (
+          <DisplayList itemList={listItems} />
+        ) : (
+          <Button
+            text="Show list"
+            handleClick={handleShowList}
+            className="show-list"
+          />
+        )
+      ) : null}{" "}
+      {content}
     </div>
   );
 }

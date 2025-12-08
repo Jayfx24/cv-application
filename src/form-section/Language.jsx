@@ -21,6 +21,7 @@ function Language({ language, handleSave }) {
     handleUpdate,
     handleNew,
     handleDelete,
+    handleShowList,
   } = useFormSection(handleSave, language, obj);
 
   let content;
@@ -93,8 +94,18 @@ function Language({ language, handleSave }) {
 
   return (
     <div className="form-section languages">
-            {items.length > 0 && <DisplayList itemList={listItems} />}
-      
+      {items.length > 0 ? (
+        !status.show ? (
+          <DisplayList itemList={listItems} />
+        ) : (
+          <Button
+            text="Show list"
+            handleClick={handleShowList}
+            className="show-list"
+          />
+        )
+      ) : null}
+
       {content}
     </div>
   );

@@ -73,12 +73,19 @@ export default function useFormSection(handleSave, categoryItems, newObj) {
     setError(errors);
 
     return Object.keys(errors).length > 0 ? true : false;
+
+    
+  }
+
+  function handleShowList() {
+    setStatus((prev) => ({ ...prev, show: false }));
   }
 
   return {
     items,
     currentItem,
     status,
+    error,
     handleChange,
     handleAdd,
     handleEdit,
@@ -86,6 +93,6 @@ export default function useFormSection(handleSave, categoryItems, newObj) {
     handleNew,
     setCurrentItem,
     handleDelete,
-    error,
+    handleShowList,
   };
 }

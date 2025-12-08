@@ -1,4 +1,4 @@
-function Button({ type = "button", text, handleClick, className, id }) {
+export function Button({ type = "button", text, handleClick, className, id }) {
   return (
     <button
       type={type}

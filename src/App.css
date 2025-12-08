@@ -350,6 +350,22 @@
   color: white; */
 }
 
+.show-list{
+  margin-inline-start: auto;
+  background: none;
+  font-weight: 400;
+  margin-block: -2rem;
+  text-decoration: underline;
+  letter-spacing: 1px;
+  padding: 0;
+
+}
+
+.show-list:hover{
+  padding: 0;
+  border: none;
+  color: blue;
+}
 .form-section-items {
   display: grid;
   grid-template-columns: repeat(2, 1fr);

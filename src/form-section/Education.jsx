@@ -24,6 +24,7 @@ function Education({ education, handleSave }) {
     handleUpdate,
     handleNew,
     handleDelete,
+    handleShowList,
   } = useFormSection(handleSave, education, newSchool);
 
   let content;
@@ -127,7 +128,17 @@ function Education({ education, handleSave }) {
 
   return (
     <div className="form-section education">
-      {items.length > 0 && <DisplayList itemList={listItems} />}
+      {items.length > 0 ? (
+        !status.show ? (
+          <DisplayList itemList={listItems} />
+        ) : (
+          <Button
+            text="Show list"
+            handleClick={handleShowList}
+            className="show-list"
+          />
+        )
+      ) : null}
 
       {content}
     </div>

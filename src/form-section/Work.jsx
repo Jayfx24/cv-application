@@ -1,8 +1,7 @@
 import Input from "../components/ui/Input";
-import Button from "../components/ui/Button";
 import { ListItem } from "../components/ListItems";
 import DisplayList from "../components/ui/DisplayList";
-import { SaveUpdateButton } from "../components/ui/Button";
+import { SaveUpdateButton, Button } from "../components/ui/Button";
 import useFormSection from "./useFormSection";
 
 function WorkExperience({ work, handleSave }) {
@@ -26,6 +25,7 @@ function WorkExperience({ work, handleSave }) {
     handleNew,
     setCurrentItem,
     handleDelete,
+    handleShowList,
   } = useFormSection(handleSave, work, newWork);
 
   let content;
@@ -166,7 +166,17 @@ function WorkExperience({ work, handleSave }) {
 
   return (
     <div className="form-section work-experience">
-      {items.length > 0 && <DisplayList itemList={listItems} />}
+      {items.length > 0 ? (
+        !status.show ? (
+          <DisplayList itemList={listItems} />
+        ) : (
+          <Button
+            text="Show list"
+            handleClick={handleShowList}
+            className="show-list"
+          />
+        )
+      ) : null}
 
       {content}
     </div>
