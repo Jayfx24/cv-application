@@ -24,7 +24,7 @@ function Form({
         <h2>{currentCategory.toUpperCase()}</h2>
       </div>
       {step === 0 && (
-        <Personal profileData={info.profile} handleSave={handleSave} />
+        <Personal profileData={info.profile} handleSave={handleSave} currentCategory={currentCategory} />
       )}
 
       {step === 1 && (

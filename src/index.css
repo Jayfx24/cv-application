@@ -43,6 +43,8 @@ body {
   min-width: 320px;
   font-size: 1rem;
   line-height: 1.5;
+  background-color: #f9f9f9;
+
 
 }
 
@@ -98,7 +100,7 @@ select {
   font: inherit;
   width: 100%;
   outline: 1px solid transparent;
-  border: 1px solid hsl(0, 0%, 50%);
+  border: 1px solid hsla(0, 0%, 30%, .2);
   color: inherit;
   background-color: inherit;
 }
@@ -142,9 +144,10 @@ input[type="date"]::-webkit-calendar-picker-indicator {
 fieldset {
 
   margin-block-start: 1.5em;
-  padding: 0.5em;
+  padding: 0.5em 0 ;
   display: grid;
   gap: 0.25em;
+  border: none;
 
 }
 

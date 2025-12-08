@@ -1,5 +1,6 @@
 import { useState } from "react";
 import Input from "../components/ui/Input";
+import Section from "../components/ui/Section";
 
 function Personal({ profileData, handleSave }) {
   const defaultProfile = {
@@ -24,7 +25,7 @@ function Personal({ profileData, handleSave }) {
   }
 
   return (
-    <div className="form-section profile">
+    <Section className="form-section profile">
       {" "}
       <div className="form-group profile--job-title">
         <label htmlFor="jobTitle">Job Title <span className="input-error"></span></label>
@@ -103,7 +104,7 @@ function Personal({ profileData, handleSave }) {
           value={profile.summary}
         ></textarea>
       </div>
-    </div>
+    </Section>
   );
 }
 

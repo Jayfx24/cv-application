@@ -1,9 +1,9 @@
 import Input from "../components/ui/Input";
 import Button from "../components/ui/Button";
-import { ListItem, ItemList } from "../components/ListItems";
+import { ListItem } from "../components/ListItems";
 import { SaveUpdateButton } from "../components/ui/Button";
 import useFormSection from "./useFormSection";
-
+import DisplayList from "../components/ui/DisplayList";
 
 function Education({ education, handleSave }) {
   const newSchool = {
@@ -24,9 +24,8 @@ function Education({ education, handleSave }) {
     handleUpdate,
     handleNew,
     handleDelete,
-  } = useFormSection(handleSave,education, newSchool);
+  } = useFormSection(handleSave, education, newSchool);
 
-  
   let content;
 
   const listItems = items.map((item) => (
@@ -50,56 +49,70 @@ function Education({ education, handleSave }) {
     </ListItem>
   ));
 
-
-
   if (!status.show) {
     content = <Button text="Add More" handleClick={handleAdd} />;
   } else {
     content = (
       <>
         <div className="form-group">
-          <label htmlFor="school"> School Name  {error.school && <span className="err-span">* Required</span>} </label>
+          <label htmlFor="school">
+            {" "}
+            School Name{" "}
+            {error.school && <span className="err-span">* Required</span>}{" "}
+          </label>
           <Input
             placeholder="University of California"
             id="school"
             onChange={handleChange}
             value={currentItem.school}
-             className={error.school ? "err-input" : ""}
+            className={error.school ? "err-input" : ""}
           />
         </div>
 
         <div className="form-group">
-          <label htmlFor="degree"> Degree   {error.degree && <span className="err-span">* Required</span>}</label>
+          <label htmlFor="degree">
+            {" "}
+            Degree{" "}
+            {error.degree && <span className="err-span">* Required</span>}
+          </label>
           <Input
             placeholder="Bsc Information"
             id="degree"
             onChange={handleChange}
             value={currentItem.degree}
-             className={error.degree ? "err-input" : ""}
+            className={error.degree ? "err-input" : ""}
           />
         </div>
 
         <div className="form-group">
-          <label htmlFor="startDate"> Start Date   {error.startDate && <span className="err-span">* Required</span>}</label>
+          <label htmlFor="startDate">
+            {" "}
+            Start Date{" "}
+            {error.startDate && <span className="err-span">* Required</span>}
+          </label>
           <Input
             type="Date"
             placeholder="01/09/1987"
             id="startDate"
             onChange={handleChange}
             value={currentItem.startDate}
-             className={error.startDate ? "err-input" : ""}
+            className={error.startDate ? "err-input" : ""}
           />
         </div>
 
         <div className="form-group">
-          <label htmlFor="endDate"> End Date  {error.endDate && <span className="err-span">* Required</span>} </label>
+          <label htmlFor="endDate">
+            {" "}
+            End Date{" "}
+            {error.endDate && <span className="err-span">* Required</span>}{" "}
+          </label>
           <Input
             type="Date"
             placeholder="01/09/1991"
             id="endDate"
             onChange={handleChange}
             value={currentItem.endDate}
-             className={error.endDate ? "err-input" : ""}
+            className={error.endDate ? "err-input" : ""}
           />
         </div>
         <SaveUpdateButton
@@ -114,8 +127,8 @@ function Education({ education, handleSave }) {
 
   return (
     <div className="form-section education">
-      {items.length > 0 && <ItemList lists={listItems}  className="form-section-items education-items"/>}
-     
+      {items.length > 0 && <DisplayList itemList={listItems} />}
+
       {content}
     </div>
   );

@@ -13,6 +13,7 @@ import Section from "./components/ui/Section";
 import TemplateOne from "./templates/TemplateOne";
 import TemplateTwo from "./templates/TemplateTwo";
 import Button from "./components/ui/Button";
+import handleGeneratePDF from "./saveCV";
 
 const navIcons = [
   { icon: ProfileIcon, name: "Personal" },
@@ -150,10 +151,6 @@ function CVBuilder() {
     setStep(n);
   }
 
-  function handleLivePreview(e) {
-    setHidden((prev) => ({ ...prev, template: !prev.template }));
-  }
-
   function handleViewChange() {
     setView((prev) => ({ form: prev.template, template: prev.form }));
   }
@@ -210,11 +207,11 @@ function CVBuilder() {
           text={view.template ? "< Back to editor" : "Show live preview"} // state for handling current view
           handleClick={handleViewChange}
         />
-        {/* <Button
-          className="live-preview-btn"
-          text={"Live Preview"}
-          handleClick={handleLivePreview}
-        /> */}
+        <Button
+          className="save-cv"
+          text={"Download"}
+          handleClick={handleGeneratePDF}
+        />
       </div>
 
       <div className="form-interface">
@@ -226,7 +223,9 @@ function CVBuilder() {
                   const { icon: Icon, name } = icon;
                   return (
                     <li
-                      className="nav-icon"
+                      className={
+                        step === i ? "nav-icon active-nav" : "nav-icon"
+                      }
                       key={i}
                       onClick={() =>
                         name === "style" ? handleCustomize() : handleJump(i)
@@ -270,8 +269,12 @@ function CVBuilder() {
           </Section>
         )}
 
-        <Section className= "display">
-          <div className={view.template ? "template-wrapper" : "template-wrapper hide"}>
+        <Section className="display">
+          <div
+            className={
+              view.template ? "template-wrapper" : "template-wrapper hide"
+            }
+          >
             {templateType === 1 ? (
               <TemplateOne data={sample} icons={templateIcon} />
             ) : (

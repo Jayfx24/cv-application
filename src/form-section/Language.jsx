@@ -1,33 +1,31 @@
-import { useState } from "react";
 import { SaveUpdateButton } from "../components/ui/Button";
 import Input from "../components/ui/Input";
 import Button from "../components/ui/Button";
-import { ListItem, ItemList } from "../components/ListItems";
+import { ListItem } from "../components/ListItems";
 import useFormSection from "./useFormSection";
+import DisplayList from "../components/ui/DisplayList";
 
 function Language({ language, handleSave }) {
- 
   const obj = {
     language: "",
     proficiency: "basic",
   };
   const {
-      items,
-      currentItem,
-      status,
-      error,
-      handleChange,
-      handleAdd,
-      handleEdit,
-      handleUpdate,
-      handleNew,
-      handleDelete,
-    } = useFormSection(handleSave, language, obj);
- 
+    items,
+    currentItem,
+    status,
+    error,
+    handleChange,
+    handleAdd,
+    handleEdit,
+    handleUpdate,
+    handleNew,
+    handleDelete,
+  } = useFormSection(handleSave, language, obj);
+
   let content;
 
-
- const listItems = items.map((item) => (
+  const listItems = items.map((item) => (
     <ListItem
       className="form-section-item language-item"
       onClick={() => handleEdit(item)}
@@ -48,7 +46,6 @@ function Language({ language, handleSave }) {
     </ListItem>
   ));
 
-
   if (!status.show) {
     content = <Button text="Add More" handleClick={handleAdd} />;
   } else {
@@ -57,13 +54,17 @@ function Language({ language, handleSave }) {
         {/* <h3>Technical Skill</h3> */}
 
         <div className="form-group">
-          <label htmlFor="language"> Language  {error.language && <span className="err-span">* Required</span>}</label>
+          <label htmlFor="language">
+            {" "}
+            Language{" "}
+            {error.language && <span className="err-span">* Required</span>}
+          </label>
           <Input
             placeholder="Spanish"
             id="language"
             onChange={handleChange}
             value={currentItem.language}
-             className={error.language ? "err-input" : ""}
+            className={error.language ? "err-input" : ""}
           />
         </div>
 
@@ -71,7 +72,7 @@ function Language({ language, handleSave }) {
           <label htmlFor="proficiency"> Proficiency </label>
           <select
             id="proficiency"
-            name ="proficiency"
+            name="proficiency"
             onChange={handleChange}
             value={currentItem.proficiency}
           >
@@ -92,11 +93,11 @@ function Language({ language, handleSave }) {
 
   return (
     <div className="form-section languages">
-      {items.length > 0 && <ItemList lists={listItems} className="form-section-items language-items" />}
+            {items.length > 0 && <DisplayList itemList={listItems} />}
+      
       {content}
     </div>
   );
 }
 
-
-export default Language
+export default Language;

@@ -1,6 +1,7 @@
 import Input from "../components/ui/Input";
 import Button from "../components/ui/Button";
-import { ListItem, ItemList } from "../components/ListItems";
+import { ListItem } from "../components/ListItems";
+import DisplayList from "../components/ui/DisplayList";
 import { SaveUpdateButton } from "../components/ui/Button";
 import useFormSection from "./useFormSection";
 
@@ -115,40 +116,42 @@ function WorkExperience({ work, handleSave }) {
             value={currentItem.startDate}
             className={error.startDate ? "err-input" : ""}
           />
+        </div>
 
-          <div className="form-group">
-            <label htmlFor="endDate">
-              {" "}
-              End Date{" "}
-              {error.endDate && (
-                <span className="err-span">* Required</span>
-              )}{" "}
-            </label>
-            <Input
-              type="Date"
-              placeholder="01/09/1991"
-              id="endDate"
-              onChange={handleChange}
-              value={currentItem.endDate}
-              className={error.endDate ? "err-input" : ""}
-            />
-          </div>
+        <div className="form-group">
+          <label htmlFor="endDate">
+            {" "}
+            End Date{" "}
+            {error.endDate && <span className="err-span">* Required</span>}{" "}
+          </label>
+          <Input
+            type="Date"
+            placeholder="01/09/1991"
+            id="endDate"
+            onChange={handleChange}
+            value={currentItem.endDate}
+            className={error.endDate ? "err-input" : ""}
+          />
+        </div>
 
-          <div className="roles">
-            <fieldset>
-              <legend>Responsibilities</legend>
-              {error.roles && <span className="err-span">Enter at least 1 role description</span>}
-              {currentItem.roles.map((role, index) => (
-                <Input
-                  key={index}
-                  className="role-item"
-                  value={role}
-                  placeholder={`Responsibility ${index + 1}`}
-                  onChange={(e) => handleRoleChange(e, index)}
-                />
-              ))}
-            </fieldset>
-          </div>
+        <div className="roles">
+          <fieldset>
+            <legend>Responsibilities</legend>
+            {error.roles && (
+              <span className="err-span">
+                Enter at least 1 role description
+              </span>
+            )}
+            {currentItem.roles.map((role, index) => (
+              <Input
+                key={index}
+                className="role-item"
+                value={role}
+                placeholder={`Responsibility ${index + 1}`}
+                onChange={(e) => handleRoleChange(e, index)}
+              />
+            ))}
+          </fieldset>
         </div>
 
         <SaveUpdateButton
@@ -162,10 +165,8 @@ function WorkExperience({ work, handleSave }) {
   }
 
   return (
-    <div className="form--section work-experience">
-      {items.length > 0 && (
-        <ItemList lists={listItems} className="form-section-items work-items" />
-      )}
+    <div className="form-section work-experience">
+      {items.length > 0 && <DisplayList itemList={listItems} />}
 
       {content}
     </div>

@@ -1,9 +1,9 @@
 import Input from "../components/ui/Input";
 import Button from "../components/ui/Button";
-import { useState } from "react";
-import { ListItem, ItemList } from "../components/ListItems";
+import { ListItem } from "../components/ListItems";
 import { SaveUpdateButton } from "../components/ui/Button";
 import useFormSection from "./useFormSection";
+import DisplayList from "../components/ui/DisplayList";
 
 // Separate every tool with a comma
 function Skills({ skills, handleSave }) {
@@ -12,22 +12,21 @@ function Skills({ skills, handleSave }) {
     tools: "",
   };
   const {
-      items,
-      currentItem,
-      status,
-      error,
-      handleChange,
-      handleAdd,
-      handleEdit,
-      handleUpdate,
-      handleNew,
-      handleDelete
-      
-    } = useFormSection(handleSave, skills, obj);
-  
+    items,
+    currentItem,
+    status,
+    error,
+    handleChange,
+    handleAdd,
+    handleEdit,
+    handleUpdate,
+    handleNew,
+    handleDelete,
+  } = useFormSection(handleSave, skills, obj);
+
   let content;
 
- const listItems = items.map((item) => (
+  const listItems = items.map((item) => (
     <ListItem
       className="form-section-item skill-item"
       onClick={() => handleEdit(item)}
@@ -56,26 +55,35 @@ function Skills({ skills, handleSave }) {
         <h3>Technical Skill</h3>
 
         <div className="form-group">
-          <label htmlFor="technical-skills"> Technical Skill  {error.name && <span className="err-span">* Required</span>}</label>
+          <label htmlFor="technical-skills">
+            {" "}
+            Technical Skill{" "}
+            {error.name && <span className="err-span">* Required</span>}
+          </label>
           <Input
             placeholder="Developer"
             id="technical-skills"
             name="name"
             onChange={handleChange}
             value={currentItem.name}
-             className={error.name ? "err-input" : ""}
+            className={error.name ? "err-input" : ""}
           />
         </div>
 
         <div className="form-group">
-          <label htmlFor="technical-tools"> Tools {error.tools && <span className="err-span">* Required</span>} </label>
+          <label htmlFor="technical-tools">
+            {" "}
+            Tools {error.tools && (
+              <span className="err-span">* Required</span>
+            )}{" "}
+          </label>
           <Input
             placeholder="Vim, Git"
             id="technical-tools"
             name="tools"
             onChange={handleChange}
             value={currentItem.tools}
-             className={error.tools ? "err-input" : ""}
+            className={error.tools ? "err-input" : ""}
           />
         </div>
         <SaveUpdateButton
@@ -90,8 +98,7 @@ function Skills({ skills, handleSave }) {
 
   return (
     <div className="form-section skills">
-      {items.length > 0 && <ItemList lists={listItems}  className="form-section-items skill-items" />}
-      {content}
+      {items.length > 0 && <DisplayList itemList={listItems} />} {content}
     </div>
   );
 }
