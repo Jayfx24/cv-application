@@ -6,25 +6,20 @@ import Language from "./Language";
 
 function Form({
   info,
-  handleNext,
-  handlePrev,
   step,
   handleSave,
   currentCategory,
 }) {
-  // if next func not needed - remove!!!
+ 
 
-  const isNext = step < Object.keys(info).length - 1;
-  const isPrev = step >= 1;
-
-  // console.log(info[currentCategory]);
+  
   return (
     <form className="form">
       <div className="category">
         <h2>{currentCategory.toUpperCase()}</h2>
       </div>
       {step === 0 && (
-        <Personal profileData={info.profile} handleSave={handleSave} currentCategory={currentCategory} />
+        <Personal profile={info.profile} handleSave={handleSave} currentCategory={currentCategory} />
       )}
 
       {step === 1 && (
@@ -39,19 +34,7 @@ function Form({
         <Language language={info.language} handleSave={handleSave} />
       )}
 
-      {/* <div className="form--nav-btns">
-        {isPrev && (
-          <Button text="Prev" className="form-btn" handleClick={handlePrev} />
-        )}
-        {isNext && (
-          <Button
-            text="Next"
-            className="form-btn"
-            id="formBtn"
-            handleClick={handleNext}
-          />
-        )}
-      </div> */}
+      
     </form>
   );
 }

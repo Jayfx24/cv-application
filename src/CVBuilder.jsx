@@ -14,6 +14,7 @@ import TemplateOne from "./templates/TemplateOne";
 import TemplateTwo from "./templates/TemplateTwo";
 import Button from "./components/ui/Button";
 import handleGeneratePDF from "./saveCV";
+import sample from "./sample";
 
 const navIcons = [
   { icon: ProfileIcon, name: "Personal" },
@@ -30,89 +31,26 @@ const templateIcon = {
   address: locationIcon,
 };
 
-const sample = {
-  profile: {
-    id: "prof-001",
-    jobTitle: "Front-End Developer",
-    firstName: "Randy",
-    lastName: "Lambert",
-    dob: "1995-08-14",
-    telephone: "+1 (555) 234-9876",
-    email: "randy.lambert@example.com",
-    address: "123 Main Street, Toronto, ON, Canada",
-    summary:
-      "Passionate front-end developer with 3+ years of experience building responsive web applications using React, JavaScript, and modern UI frameworks.",
-  },
-  education: [
-    {
-      id: "edu-001",
-      school: "University of Waterloo",
-      degree: "Bachelor of Computer Science",
-      startDate: "2014-09",
-      endDate: "2018-06",
-    },
-  ],
-  work: [
-    {
-      id: "wrk-001",
-      company: "PixelForge Studio",
-      position: "Front-End Developer",
-      startDate: "2021-03",
-      endDate: "Present",
-      roles: [
-        "Developed and maintained client-facing websites using React and Tailwind CSS.",
-        "Optimized website performance, improving load times by 30%.",
-        "Collaborated with designers and backend developers to deliver high-quality features.",
-      ],
-    },
-    {
-      id: "wrk-002",
-      company: "BlueSky Tech",
-      position: "Junior Web Developer",
-      startDate: "2018-09",
-      endDate: "2021-02",
-      roles: [
-        "Built reusable UI components in vanilla JavaScript and jQuery.",
-        "Integrated REST APIs and handled asynchronous data flows.",
-        "Worked with the UX team to improve overall site accessibility.",
-      ],
-    },
-  ],
-  skills: [
-    {
-      id: "skl-001",
-      name: "Frontend Development",
-      tools: "React, JavaScript, Tailwind CSS, HTML5, CSS3",
-    },
-    {
-      id: "skl-002",
-      name: "Version Control",
-      tools: "Git, GitHub",
-    },
-  ],
-  language: [
-    {
-      id: "lang-001",
-      language: "English",
-      proficiency: "fluent",
-    },
-    {
-      id: "lang-002",
-      language: "French",
-      proficiency: "intermediate",
-    },
-  ],
-};
-
 function CVBuilder() {
-  const [step, setStep] = useState(0);
-  const [info, setInfo] = useState({
-    profile: {},
+  const formObj = {
+    profile: {
+      jobTitle: "",
+      firstName: "",
+      lastName: "",
+      dob: "",
+      telephone: "",
+      email: "",
+      address: "",
+      summary: "",
+    },
     education: [],
     work: [],
     skills: [],
     language: [],
-  });
+  };
+  const [tempData, setTempData] = useState(true);
+  const [step, setStep] = useState(0);
+  const [info, setInfo] = useState(tempData ? sample : formObj);
   const [templateType, setTemplateType] = useState(1);
 
   const [view, setView] = useState({
@@ -192,6 +130,16 @@ function CVBuilder() {
     );
   }
 
+  function handleSampleData() {
+    setInfo(sample);
+    setTempData(true);
+  }
+
+  function handleClearForm() {
+    setInfo(formObj);
+    setTempData(false);
+  }
+
   const isNext = step < Object.keys(info).length - 1;
   const isPrev = step >= 1;
 
@@ -202,16 +150,23 @@ function CVBuilder() {
           <span>CV BUILDER</span>
         </div>
 
-        <Button
-          className="show-view"
-          text={view.template ? "< Back to editor" : "Show live preview"} // state for handling current view
-          handleClick={handleViewChange}
-        />
-        <Button
-          className="save-cv"
-          text={"Download"}
-          handleClick={handleGeneratePDF}
-        />
+        <div className="action-btns">
+          <Button
+            className="show-view"
+            text={view.template ? "< Back to editor" : "Show live preview"} // state for handling current view
+            handleClick={handleViewChange}
+          />
+          <Button
+            className="sample-data"
+            text={tempData ? "Clear Form" : "Sample Data"}
+            handleClick={tempData ? handleClearForm : handleSampleData}
+          />
+          <Button
+            className="save-cv"
+            text={"Download"}
+            handleClick={handleGeneratePDF}
+          />
+        </div>
       </div>
 
       <div className="form-interface">
@@ -276,9 +231,9 @@ function CVBuilder() {
             }
           >
             {templateType === 1 ? (
-              <TemplateOne data={sample} icons={templateIcon} />
+              <TemplateOne data={info} icons={templateIcon} />
             ) : (
-              <TemplateTwo data={sample} icons={templateIcon} />
+              <TemplateTwo data={info} icons={templateIcon} />
             )}
           </div>
         </Section>
@@ -286,14 +241,5 @@ function CVBuilder() {
     </Section>
   );
 }
-
-const sectionsObj = {
-  education: {
-    school: "",
-    degree: "",
-    startDate: "",
-    endDate: "",
-  },
-};
 
 export default CVBuilder;
