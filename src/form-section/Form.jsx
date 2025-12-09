@@ -11,7 +11,6 @@ function Form({
   currentCategory,
 }) {
  
-
   
   return (
     <form className="form">

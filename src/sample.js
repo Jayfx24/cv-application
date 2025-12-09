@@ -16,7 +16,7 @@ const sample = {
       id: "edu-001",
       school: "University of Waterloo",
       degree: "Bachelor of Computer Science",
-      startDate: "2014-09",
+      startDate: "2014-09-25",
       endDate: "2018-06",
     },
   ],

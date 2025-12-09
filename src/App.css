@@ -504,15 +504,19 @@ transform: translateY(-5%);
 }
 
 .template--one h4,
-.template--one h5,
-.template--one .work-period {
+.template--one h5 {
   font-family: var(--t-one-h4-h5);
   font-size: var(--t-h4)
 }
 
 .template h4,
 .template h5 {
-  font-weight: 100;
+    font-size: var(--t-h4)
+
+}
+
+.template h5{
+  font-weight:400 ;
 }
 
 .template h4 {
@@ -599,10 +603,14 @@ transform: translateY(-5%);
   color: inherit;
 }
 
-.work-heading {
+.work-heading,.education-heading{
   display: flex;
   justify-content: space-between;
   margin-block-end: .5rem;
+}
+
+.work-heading p,.education-heading p{
+  font-size: 0.9rem;
 }
 
 

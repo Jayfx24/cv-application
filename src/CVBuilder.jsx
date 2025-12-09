@@ -52,7 +52,6 @@ function CVBuilder() {
   const [step, setStep] = useState(0);
   const [info, setInfo] = useState(tempData ? sample : formObj);
   const [templateType, setTemplateType] = useState(1);
-
   const [view, setView] = useState({
     template: false,
     form: true,
@@ -133,11 +132,14 @@ function CVBuilder() {
   function handleSampleData() {
     setInfo(sample);
     setTempData(true);
-  }
+    setStep(0)
 
+  }
+  
   function handleClearForm() {
     setInfo(formObj);
     setTempData(false);
+    setStep(0)
   }
 
   const isNext = step < Object.keys(info).length - 1;

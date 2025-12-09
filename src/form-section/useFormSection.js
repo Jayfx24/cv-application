@@ -1,4 +1,5 @@
-import { useState } from "react";
+import { useState, useEffect } from "react";
+
 export default function useFormSection(handleSave, categoryItems, newObj) {
   const [items, setItems] = useState(categoryItems);
   const [currentItem, setCurrentItem] = useState(newObj);
@@ -8,6 +9,14 @@ export default function useFormSection(handleSave, categoryItems, newObj) {
   });
   const [error, setError] = useState({});
 
+  // useEffect(() => {
+    
+  //   setItems(categoryItems);
+  //   setCurrentItem(newObj);
+  //   setStatus({ show: true, update: false });
+  //   setError({});
+  // }, [categoryItems]);
+
   function handleChange(e) {
     const { name, value } = e.target;
     const updated = { ...currentItem, [name]: value };
@@ -16,7 +25,7 @@ export default function useFormSection(handleSave, categoryItems, newObj) {
 
   function handleNew() {
     // check if all required field are filled before saving else prompt/highlight need fields
-   
+
     if (checkErrors()) return;
     const newItem = { id: crypto.randomUUID(), ...currentItem };
     const updatedList = [...items, newItem];
@@ -73,8 +82,6 @@ export default function useFormSection(handleSave, categoryItems, newObj) {
     setError(errors);
 
     return Object.keys(errors).length > 0 ? true : false;
-
-    
   }
 
   function handleShowList() {

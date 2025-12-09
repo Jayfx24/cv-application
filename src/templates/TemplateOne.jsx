@@ -5,12 +5,12 @@ export default function TemplateOne({ data, icons }) {
 
   return (
     <section className="template template--one">
-      <div className="template--one-heading">
-        <h1 className="name">
-          {profile.firstName + " " + profile.lastName}
-        </h1>
-        <h2 className="job-title">{profile.jobTitle}</h2>
-      </div>
+      {profile && (
+        <div className="template--one-heading">
+          <h1 className="name">{profile.firstName + " " + profile.lastName}</h1>
+          <h2 className="job-title">{profile.jobTitle}</h2>
+        </div>
+      )}
 
       <div className="template-left">
         {profile && (
@@ -18,7 +18,7 @@ export default function TemplateOne({ data, icons }) {
             <h3>CONTACT</h3>
             <ItemList className="contact-list">
               {Object.keys(profile).map((item, index) => {
-                const Icon = icons[item]
+                const Icon = icons[item];
                 return (
                   ["telephone", "email", "address"].includes(item) && (
                     <ListItem key={index} className="contact-item row">
@@ -31,7 +31,7 @@ export default function TemplateOne({ data, icons }) {
             </ItemList>
           </div>
         )}
-        {skills && (
+        {skills.length > 0 && (
           <div className="template--one-skills">
             <h3>SKILLS</h3>
             <ItemList className="skills-list main-list">
@@ -57,7 +57,7 @@ export default function TemplateOne({ data, icons }) {
           </div>
         )}
 
-        {language && (
+        {language.length > 0 && (
           <div className="template--one-language">
             <h3>Languages</h3>
             <ul className="language-list">
@@ -79,7 +79,7 @@ export default function TemplateOne({ data, icons }) {
             <p>{profile.summary}</p>
           </div>
         )}
-        {work && (
+        {work.length > 0 && (
           <div className="template--one-work">
             <h3>WORK EXPERIENCE</h3>
             <ItemList className="work-list main-list">
@@ -93,7 +93,9 @@ export default function TemplateOne({ data, icons }) {
                         <h5>{exp.position}</h5>
                       </div>
                       <p className="work-period">
-                        {exp.startDate + " - " + exp.endDate}
+                        {exp.startDate.split("-")[0] +
+                          " - " +
+                          exp.endDate.split("-")[0]}
                       </p>
                     </div>
                     <ItemList className="role-list sub-list">
@@ -110,7 +112,7 @@ export default function TemplateOne({ data, icons }) {
           </div>
         )}
 
-        {education && (
+        {education.length > 0 && (
           <div className="template--one-education">
             <h3>EDUCATION</h3>
             <ItemList className="education-list main-list">
@@ -124,7 +126,9 @@ export default function TemplateOne({ data, icons }) {
                         <h5>{edu.school}</h5>
                       </div>
                       <p className="education-period">
-                        {education.startDate + " - " + education.endDate}
+                        {edu.startDate.split("-")[0] +
+                          " - " +
+                          edu.endDate.split("-")[0]}
                       </p>
                     </div>
                   </ListItem>

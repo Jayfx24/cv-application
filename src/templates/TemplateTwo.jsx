@@ -14,39 +14,40 @@ export default function TemplateTwo({ data }) {
         <div className="template--two-contact">
           <h3>CONTACT</h3>
           <div className="hr-wrapper">
+            <ItemList className="contact-list">
+              {Object.keys(profile).map(
+                (item, index) =>
+                  ["telephone", "email", "address"].includes(item) && (
+                    <ListItem
+                      key={index}
+                      className={item + " " + "contact-item row"}
+                    >
+                      <strong className={item}> {item}: </strong>
+                      {profile[item]}
+                    </ListItem>
+                  )
+              )}
+            </ItemList>
 
-         
-          <ItemList className="contact-list">
-            {Object.keys(profile).map(
-              (item, index) =>
-                ["telephone", "email", "address"].includes(item) && (
-                  <ListItem key={index} className={item + " " + "contact-item row"}>
-                    <strong className={item}> {item}: </strong>
-                    {profile[item]}
-                  </ListItem>
-                )
-            )}
-          </ItemList>
-
-          <hr />
-           </div>
+            <hr />
+          </div>
         </div>
       )}
 
-      {work && (
+      {work.length > 0 && (
         <div className="template--two-work">
           <h3>PROFESSIONAL EXPERIENCE</h3>
           <div className="hr-wrapper">
             <ItemList className="work-list main-list">
               {work.map((exp) => {
                 const roles = exp.roles;
-                const start = exp.startDate.split('-')[0]
-                const end = exp.endDate.split('-')[0]
+                const start = exp.startDate.split("-")[0];
+                const end = exp.endDate.split("-")[0];
                 return (
                   <ListItem className="work-item " key={exp.id}>
                     <div className="work-heading">
                       <div className="work-title">
-                        <h4>{exp.company + " | " + start + " - " + end}  </h4>
+                        <h4>{exp.company + " | " + start + " - " + end} </h4>
                         <h5>{exp.position}</h5>
                       </div>
                       {/* <p className="work-period">
@@ -64,28 +65,27 @@ export default function TemplateTwo({ data }) {
                 );
               })}
             </ItemList>
-              <hr />
+            <hr />
           </div>
         </div>
       )}
 
-      {education && (
+      {education.length > 0 && (
         <div className="template--two-education">
           <h3>EDUCATION</h3>
           <div className="hr-wrapper">
             <ItemList className="education-list main-list">
               {education.map((edu, index) => {
+                const start = edu.startDate.split("-")[0];
+                const end = edu.endDate.split("-")[0];
                 return (
                   <ListItem key={index}>
                     {" "}
                     <div className="education-heading">
                       <div className="education-title">
-                        <h4>{edu.degree}</h4>
-                        <h5>{edu.school}</h5>
+                        <h4>{edu.school + " | " + start + " - " + end}</h4>
+                        <h5>{edu.degree}</h5>
                       </div>
-                      <p className="education-period">
-                        {education.startDate + "-" + education.endDate}
-                      </p>
                     </div>
                   </ListItem>
                 );
@@ -96,7 +96,7 @@ export default function TemplateTwo({ data }) {
         </div>
       )}
 
-      {skills && (
+      {skills.length > 0 && (
         <div className="template--two-skills">
           <h3>SKILLS</h3>
           <div className="hr-wrapper">
@@ -104,7 +104,7 @@ export default function TemplateTwo({ data }) {
               {skills.map((skill) => {
                 const tools = skill.tools ? skill.tools.split(",") : [];
                 return (
-                  <ListItem key={skill.id} >
+                  <ListItem key={skill.id}>
                     <strong>{skill.name} </strong>
                     {tools.length > 0 && (
                       <ItemList className="tool-list sub-list">
@@ -124,7 +124,7 @@ export default function TemplateTwo({ data }) {
         </div>
       )}
 
-      {language && (
+      {language.length > 0&& (
         <div className="template--two-language">
           <h3>Languages</h3>
 
@@ -133,7 +133,7 @@ export default function TemplateTwo({ data }) {
               {language &&
                 language.map(({ language, proficiency }, index) => (
                   <ListItem key={index} className="language">
-                   {language + " (" + proficiency + ")"}
+                    {language + " (" + proficiency + ")"}
                   </ListItem>
                 ))}
             </ItemList>
