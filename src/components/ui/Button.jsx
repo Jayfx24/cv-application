@@ -1,4 +1,4 @@
-export function Button({ type = "button", text, handleClick, className, id }) {
+export function Button({ type = "button", text, icon, handleClick, className, id }) {
   return (
     <button
       type={type}
@@ -8,7 +8,8 @@ export function Button({ type = "button", text, handleClick, className, id }) {
         handleClick(e);
       }}
     >
-      {text}
+      {icon}
+      <span className="btn-text">{text}</span>
     </button>
   );
 }

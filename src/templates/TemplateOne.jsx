@@ -2,10 +2,10 @@ import { ListItem, ItemList } from "../components/ListItems";
 
 export default function TemplateOne({ data, icons }) {
   const { profile, skills, language, work, education } = data;
-
+  const canShow = Object.entries(profile).some((val) => val !== "") 
   return (
     <section className="template template--one">
-      {profile && (
+      {canShow && (
         <div className="template--one-heading">
           <h1 className="name">{profile.firstName + " " + profile.lastName}</h1>
           <h2 className="job-title">{profile.jobTitle}</h2>
@@ -13,7 +13,7 @@ export default function TemplateOne({ data, icons }) {
       )}
 
       <div className="template-left">
-        {profile && (
+        {canShow && (
           <div className="template--one-contact">
             <h3>CONTACT</h3>
             <ItemList className="contact-list">

@@ -9,6 +9,11 @@ import emailIcon from "./assets/icons/email.svg?react";
 import telephoneIcon from "./assets/icons/telephone.svg?react";
 import locationIcon from "./assets/icons/location.svg?react";
 import styleIcon from "./assets/icons/brush.svg?react";
+import ResetIcon from "./assets/icons/reset.svg?react";
+import DownloadIcon from "./assets/icons/download.svg?react";
+import BackIcon from "./assets/icons/back.svg?react";
+import PreviewIcon from "./assets/icons/preview.svg?react";
+import DataIcon from "./assets/icons/data.svg?react";
 import Section from "./components/ui/Section";
 import TemplateOne from "./templates/TemplateOne";
 import TemplateTwo from "./templates/TemplateTwo";
@@ -132,14 +137,13 @@ function CVBuilder() {
   function handleSampleData() {
     setInfo(sample);
     setTempData(true);
-    setStep(0)
-
+    setStep(0);
   }
-  
+
   function handleClearForm() {
     setInfo(formObj);
     setTempData(false);
-    setStep(0)
+    setStep(0);
   }
 
   const isNext = step < Object.keys(info).length - 1;
@@ -147,29 +151,33 @@ function CVBuilder() {
 
   return (
     <Section className="wrapper">
-      <div className="header">
+      <header className="header">
         <div className="logo">
           <span>CV BUILDER</span>
         </div>
 
         <div className="action-btns">
           <Button
-            className="show-view"
-            text={view.template ? "< Back to editor" : "Show live preview"} // state for handling current view
+            className="show-view action-btn row action-btn--view"
             handleClick={handleViewChange}
+            icon={view.template ? <BackIcon /> : <PreviewIcon />}
+            text={view.template ? "Back to editor" : "Live preview"}
           />
+
           <Button
-            className="sample-data"
-            text={tempData ? "Clear Form" : "Sample Data"}
+            className="sample-data action-btn row action-btn--data"
+            icon={tempData ? <ResetIcon /> : <DataIcon />}
+            text={tempData ? "Reset Form" : "Sample Data"}
             handleClick={tempData ? handleClearForm : handleSampleData}
           />
           <Button
-            className="save-cv"
+            className="save-cv action-btn row action-btn--download"
             text={"Download"}
+            icon={<DownloadIcon />}
             handleClick={handleGeneratePDF}
           />
         </div>
-      </div>
+      </header>
 
       <div className="form-interface">
         {view.form && (
