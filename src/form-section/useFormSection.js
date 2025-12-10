@@ -1,4 +1,4 @@
-import { useState, useEffect } from "react";
+import { useState } from "react";
 
 export default function useFormSection(handleSave, categoryItems, newObj) {
   const [items, setItems] = useState(categoryItems);
@@ -9,13 +9,7 @@ export default function useFormSection(handleSave, categoryItems, newObj) {
   });
   const [error, setError] = useState({});
 
-  // useEffect(() => {
-    
-  //   setItems(categoryItems);
-  //   setCurrentItem(newObj);
-  //   setStatus({ show: true, update: false });
-  //   setError({});
-  // }, [categoryItems]);
+ 
 
   function handleChange(e) {
     const { name, value } = e.target;
