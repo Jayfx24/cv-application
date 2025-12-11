@@ -3,10 +3,10 @@ const sample = {
     id: "prof-001",
     jobTitle: "Front-End Developer",
     firstName: "Randy",
-    lastName: "Lambert",
+    lastName: "Landor",
     dob: "1995-08-14",
     telephone: "+1 (555) 234-9876",
-    email: "randy.lambert@example.com",
+    email: "randy@example.com",
     address: "123 Main Street, Toronto, ON, Canada",
     summary:
       "Passionate front-end developer with 3+ years of experience building responsive web applications using React, JavaScript, and modern UI frameworks.",

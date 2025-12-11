@@ -35,21 +35,21 @@ function Skills({ skills, handleSave }) {
     >
       {" "}
       <span className="form-section-item-title">{item.name}</span>
-      {!status.update && (
-        <Button
-          text="Delete"
-          className="form-section-item-delete"
-          handleClick={(e) => {
-            e.stopPropagation();
-            handleDelete(item);
-          }}
-        />
-      )}
+      <Button
+        text="Delete"
+        className="form-section-item-delete"
+        handleClick={(e) => {
+          e.stopPropagation();
+          handleDelete(item);
+        }}
+      />
     </ListItem>
   ));
 
   if (!status.show) {
-    content = <Button className="add-more" text="Add More" handleClick={handleAdd} />;
+    content = (
+      <Button className="add-more" text="Add More" handleClick={handleAdd} />
+    );
   } else {
     content = (
       <>
