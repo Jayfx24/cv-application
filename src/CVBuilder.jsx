@@ -98,7 +98,7 @@ function CVBuilder() {
   }
 
   function handleCustomize() {
-    setStep(999);
+    setStep(Object.keys(formObj).length  );
   }
 
   function Customize() {
@@ -146,7 +146,7 @@ function CVBuilder() {
     setStep(0);
   }
 
-  const isNext = step < Object.keys(info).length - 1;
+  const isNext = step < Object.keys(info).length ;
   const isPrev = step >= 1;
 
   return (
@@ -202,12 +202,11 @@ function CVBuilder() {
                 })}
               </ul>
             </div>
-            {step === 999 && <Customize />}
-            {step !== 999 && (
+            {step === Object.keys(formObj).length   && <Customize />}
+            {step !== Object.keys(formObj).length   && (
               <Form
                 info={info}
-                handleNext={handleNext}
-                handlePrev={handlePrev}
+               
                 step={step}
                 handleSave={handleSave}
                 currentCategory={currentCategory}
